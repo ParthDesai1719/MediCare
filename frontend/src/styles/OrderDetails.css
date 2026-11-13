@@ -1,0 +1,679 @@
+
+/* ========================================
+   1. ORDER DETAILS PAGE
+======================================== */
+
+.order-details-page {
+    min-height: 100vh;
+    padding: 0 7% 50px;
+    background: #eef5f2;
+    color: #173d35;
+    font-family: Arial, sans-serif;
+}
+
+/* ========================================
+   2. NAVIGATION BAR
+======================================== */
+
+.order-details-navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #c9e0d7;
+}
+
+.order-details-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #064e3b;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.order-details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: #e1eee8;
+    color: #064e3b;
+    border: 1px solid #c9e0d7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.order-details-back:hover {
+    background: #064e3b;
+    color: #ffffff;
+}
+
+/* ========================================
+   3. MAIN CONTENT
+======================================== */
+
+.order-details-content {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.order-details-heading {
+    margin: 40px 0 25px;
+}
+
+.order-details-heading > span {
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.order-details-heading h1 {
+    margin: 10px 0;
+    color: #064e3b;
+    font-size: 30px;
+}
+
+.order-details-heading p {
+    color: #526b63;
+    font-size: 14px;
+}
+
+/* ========================================
+   4. COMMON DETAIL CARDS
+======================================== */
+
+.order-details-card {
+    margin-bottom: 22px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.05);
+}
+
+.order-details-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: #064e3b;
+    font-size: 18px;
+}
+
+.order-details-card h2 svg {
+    color: #0f766e;
+}
+
+/* ========================================
+   5. ORDER SUMMARY
+======================================== */
+
+.order-details-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.order-details-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.order-details-summary span {
+    color: #82958d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-details-summary strong {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #173d35;
+    font-size: 14px;
+}
+
+.order-details-summary .order-details-amount {
+    color: #008f68;
+    font-size: 21px;
+}
+
+/* ========================================
+   6. STATUS BADGES
+======================================== */
+
+.detail-status {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: 600;
+    background: #e1eee8;
+    color: #064e3b !important;
+}
+
+.status-processing,
+.status-paid,
+.status-approved,
+.status-delivered {
+    background: #e1eee8 !important;
+    color: #064e3b !important;
+}
+
+.status-pending_verification,
+.status-pending {
+    background: #fff0df !important;
+    color: #a34b08 !important;
+}
+
+.status-shipped {
+    background: #e1eee8 !important;
+    color: #0f766e !important;
+}
+
+.status-rejected,
+.status-cancelled,
+.status-failed,
+.status-refunded {
+    background: #fff0ed !important;
+    color: #c24136 !important;
+}
+
+.status-not_required {
+    background: #e1eee8 !important;
+    color: #526b63 !important;
+}
+
+/* ========================================
+   7. ORDER PROGRESS
+======================================== */
+
+.order-progress {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    position: relative;
+    padding: 15px 0;
+}
+
+.order-progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    color: #82958d;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.order-progress-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #c9e0d7;
+    border-radius: 50%;
+    background: #eef5f2;
+    color: #82958d;
+}
+
+.order-progress-step.active {
+    color: #064e3b;
+}
+
+.order-progress-step.active .order-progress-icon {
+    background: #064e3b;
+    border-color: #064e3b;
+    color: #ffffff;
+}
+
+/* ========================================
+   8. ORDER NOTICES
+======================================== */
+
+.order-details-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 17px 20px;
+    background: #fff0df;
+    border: 1px solid #f4d5ad;
+    border-radius: 10px;
+    color: #a34b08;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.order-details-cancelled {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 17px 20px;
+    background: #fff0ed;
+    border: 1px solid #ffc9bd;
+    border-radius: 10px;
+    color: #c24136;
+    font-size: 14px;
+}
+
+/* ========================================
+   9. ORDERED MEDICINES
+======================================== */
+
+.order-details-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-details-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e1eee8;
+}
+
+.order-details-item:last-child {
+    border-bottom: none;
+}
+
+.order-details-medicine-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #e1eee8;
+    color: #064e3b;
+    border-radius: 9px;
+}
+
+.order-details-medicine-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+}
+
+.order-details-medicine-info strong {
+    color: #173d35;
+    font-size: 14px;
+}
+
+.order-details-medicine-info span {
+    color: #82958d;
+    font-size: 12px;
+}
+
+.order-details-item > strong {
+    color: #173d35;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ========================================
+   10. ORDER TOTAL
+======================================== */
+
+.order-details-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    margin-top: 10px;
+    border-top: 1px solid #c9e0d7;
+}
+
+.order-details-total span {
+    color: #526b63;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-details-total strong {
+    color: #008f68;
+    font-size: 21px;
+}
+
+/* ========================================
+   11. DELIVERY ADDRESS
+======================================== */
+
+.order-details-address {
+    padding: 16px;
+    background: #e1eee8;
+    border-radius: 9px;
+    line-height: 1.8;
+}
+
+.order-details-address p {
+    margin: 0;
+    color: #173d35;
+    font-size: 14px;
+}
+
+/* ========================================
+   12. PAYMENT INFORMATION
+======================================== */
+
+.order-details-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e1eee8;
+}
+
+.order-details-info-row:last-child {
+    border-bottom: none;
+}
+
+.order-details-info-row > span {
+    color: #526b63;
+    font-size: 14px;
+}
+
+.order-details-info-row > strong {
+    color: #173d35;
+    font-size: 14px;
+}
+
+/* ========================================
+   13. PRESCRIPTION REJECTION
+======================================== */
+
+.order-details-rejection {
+    margin-top: 16px;
+    padding: 15px;
+    background: #fff0ed;
+    border: 1px solid #ffc9bd;
+    border-radius: 8px;
+}
+
+.order-details-rejection strong {
+    color: #c24136;
+    font-size: 13px;
+}
+
+.order-details-rejection p {
+    margin: 7px 0 0;
+    color: #a34b08;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   14. BACK TO ORDERS BUTTON
+======================================== */
+
+.order-details-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    margin-top: 5px;
+    background: #064e3b;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.order-details-back-btn:hover {
+    background: #0f766e;
+}
+
+/* ========================================
+   15. LOADING AND ERROR STATES
+======================================== */
+
+.order-details-message {
+    padding: 60px 20px;
+    text-align: center;
+    color: #0f766e;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.order-details-error {
+    max-width: 600px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 60px auto;
+    padding: 25px;
+    background: #fff0ed;
+    border: 1px solid #ffc9bd;
+    border-radius: 10px;
+    color: #c24136;
+    text-align: center;
+}
+
+.order-details-error a {
+    width: 100%;
+    color: #064e3b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* ========================================
+   16. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 850px) {
+    .order-details-page {
+        padding: 0 5% 40px;
+    }
+
+    .order-details-summary {
+        gap: 15px;
+    }
+}
+
+/* ========================================
+   17. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 550px) {
+    .order-details-page {
+        padding: 0 16px 35px;
+    }
+
+    .order-details-navbar {
+        min-height: 70px;
+    }
+
+    .order-details-logo {
+        font-size: 20px;
+    }
+
+    .order-details-back {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .order-details-heading {
+        margin: 30px 0 22px;
+    }
+
+    .order-details-heading h1 {
+        font-size: 25px;
+    }
+
+    .order-details-card {
+        padding: 18px;
+        margin-bottom: 17px;
+    }
+
+    .order-details-card h2 {
+        font-size: 16px;
+    }
+
+    .order-details-summary {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .order-progress {
+        gap: 5px;
+    }
+
+    .order-progress-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .order-progress-step {
+        font-size: 11px;
+    }
+
+    .order-details-item {
+        gap: 10px;
+    }
+
+    .order-details-medicine-info strong {
+        font-size: 13px;
+    }
+
+    .order-details-item > strong {
+        font-size: 12px;
+    }
+
+    .order-details-info-row {
+        align-items: flex-start;
+    }
+}
+
+
+/* ========================================
+   18. RAZORPAY PAYMENT ACTIONS
+======================================== */
+
+.order-details-payment-action {
+    margin-top: 20px;
+    padding: 18px;
+    background: #eef5f2;
+    border: 1px solid #c9e0d7;
+    border-radius: 10px;
+}
+
+.order-details-payment-action p {
+    margin: 0 0 16px;
+    color: #526b63;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.order-details-pay-btn {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #064e3b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.order-details-pay-btn:hover {
+    background: #0f766e;
+}
+
+.order-details-pay-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Payment Success */
+
+.order-details-payment-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 14px;
+    background: #e1eee8;
+    border: 1px solid #c9e0d7;
+    border-radius: 8px;
+    color: #064e3b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.order-details-payment-success svg {
+    flex-shrink: 0;
+    color: #008f68;
+}
+
+/* Payment Error */
+
+.order-details-payment-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 14px;
+    background: #fff0ed;
+    border: 1px solid #ffc9bd;
+    border-radius: 8px;
+    color: #c24136;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.order-details-payment-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Mobile Payment Layout */
+
+@media (max-width: 550px) {
+    .order-details-payment-action {
+        padding: 15px;
+    }
+
+    .order-details-payment-action p {
+        font-size: 12px;
+    }
+
+    .order-details-pay-btn {
+        min-height: 45px;
+        font-size: 13px;
+    }
+
+    .order-details-payment-success,
+    .order-details-payment-error {
+        font-size: 12px;
+    }
+}
+

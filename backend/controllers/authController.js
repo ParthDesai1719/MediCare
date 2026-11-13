@@ -201,9 +201,111 @@ const createPharmacist = async (req, res) => {
 };
 
 
+// Get customer's saved delivery address
+const getSavedAddress = async (req, res) => {
+    try {
+        if (req.user.role !== "customer") {
+            return res.status(403).json({
+                message: "Only customers can access saved addresses"
+            });
+        }
+
+        const user = await User.findById(req.user._id)
+            .select("savedAddress");
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            savedAddress: user.savedAddress
+        });
+
+    } catch (error) {
+        console.error("Get Address Error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to retrieve saved address"
+        });
+    }
+};
+
+
+// Save or update customer's delivery address
+const saveAddress = async (req, res) => {
+    try {
+        if (req.user.role !== "customer") {
+            return res.status(403).json({
+                message: "Only customers can save delivery addresses"
+            });
+        }
+
+        const { phone, addressLine, city, state, pincode } = req.body;
+
+        // Validate required fields
+        if (!phone || !addressLine || !city || !state || !pincode) {
+            return res.status(400).json({
+                message: "Please fill all delivery address fields"
+            });
+        }
+
+        // Validate Indian mobile number
+        if (!/^[6-9]\d{9}$/.test(phone.trim())) {
+            return res.status(400).json({
+                message: "Please enter a valid 10-digit mobile number"
+            });
+        }
+
+        // Validate Indian PIN code
+        if (!/^[1-9]\d{5}$/.test(pincode.trim())) {
+            return res.status(400).json({
+                message: "Please enter a valid 6-digit PIN code"
+            });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        // Update reusable saved address
+        user.savedAddress = {
+            phone: phone.trim(),
+            addressLine: addressLine.trim(),
+            city: city.trim(),
+            state: state.trim(),
+            pincode: pincode.trim()
+        };
+
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Delivery address saved successfully",
+            savedAddress: user.savedAddress
+        });
+
+    } catch (error) {
+        console.error("Save Address Error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to save delivery address"
+        });
+    }
+};
+
+
 // Export controllers
 module.exports = {
     registerUser,
     loginUser,
-    createPharmacist
+    createPharmacist,
+    getSavedAddress,
+    saveAddress
 };

@@ -2,12 +2,16 @@
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const Medicine = require("../models/Medicine");
+const User = require("../models/User");
 const fs = require("fs");
 const path = require("path");
 
 const {
     deductMedicineStock
 } = require("./stockHelper");
+
+// Stock reservation duration: 30 minutes
+const STOCK_RESERVATION_DURATION = 30 * 60 * 1000;
 
 // Create a new order
 const createOrder = async (req, res) => {
@@ -17,11 +21,54 @@ const createOrder = async (req, res) => {
         let responseOrder = null;
 
         await session.withTransaction(async () => {
-            const { items } = req.body;
+
+            // Support both JSON and multipart FormData requests
+            let items = req.body.items;
+
+            if (typeof items === "string") {
+                try {
+                    items = JSON.parse(items);
+                } catch {
+                    throw new Error("Invalid order items format");
+                }
+            }
 
             if (!Array.isArray(items) || items.length === 0) {
                 throw new Error("Please add medicines to your order");
             }
+
+            // Retrieve customer's saved delivery address
+            const customer = await User.findById(req.user._id)
+                .session(session);
+
+            if (!customer) {
+                throw new Error("Customer not found");
+            }
+
+            const savedAddress = customer.savedAddress;
+
+            // Validate saved address
+            if (
+                !savedAddress ||
+                !savedAddress.phone ||
+                !savedAddress.addressLine ||
+                !savedAddress.city ||
+                !savedAddress.state ||
+                !savedAddress.pincode
+            ) {
+                throw new Error(
+                    "Please save your delivery address before placing an order"
+                );
+            }
+
+            // Create an independent address snapshot for this order
+            const deliveryAddress = {
+                phone: savedAddress.phone,
+                addressLine: savedAddress.addressLine,
+                city: savedAddress.city,
+                state: savedAddress.state,
+                pincode: savedAddress.pincode
+            };
 
             // Combine duplicate medicine entries
             const combinedItems = {};
@@ -47,6 +94,7 @@ const createOrder = async (req, res) => {
 
             // Check medicine details and stock
             for (const medicineId of Object.keys(combinedItems)) {
+
                 const medicine = await Medicine.findById(medicineId)
                     .session(session);
 
@@ -94,7 +142,8 @@ const createOrder = async (req, res) => {
                 throw new Error("Prescription is required for this order");
             }
 
-            // Deduct stock and record batch allocations
+            // Reserve stock for non-prescription orders
+            // Prescription orders wait for pharmacist approval
             if (!requiresPrescription) {
                 for (const item of orderItems) {
                     const allocations = await deductMedicineStock(
@@ -107,21 +156,47 @@ const createOrder = async (req, res) => {
                 }
             }
 
+            // Start reservation timer only after stock deduction
+            const reservationStart = !requiresPrescription
+                ? new Date()
+                : null;
+
+            const reservationExpiry = reservationStart
+                ? new Date(
+                    reservationStart.getTime() +
+                    STOCK_RESERVATION_DURATION
+                )
+                : null;
+
             // Create order
             const order = new Order({
                 customer: req.user._id,
                 items: orderItems,
+
+                // Save delivery address snapshot
+                deliveryAddress,
+
                 prescription: {
                     file: req.file ? req.file.filename : "",
                     status: requiresPrescription
                         ? "pending"
                         : "not_required"
                 },
+
                 totalAmount,
+
+                // Unpaid orders must never enter processing
                 orderStatus: requiresPrescription
                     ? "pending_verification"
-                    : "processing",
-                stockDeducted: !requiresPrescription
+                    : "pending_payment",
+
+                paymentStatus: "pending",
+
+                stockDeducted: !requiresPrescription,
+
+                // 30-minute stock reservation
+                stockReservedAt: reservationStart,
+                stockReservationExpiresAt: reservationExpiry
             });
 
             await order.save({ session });
@@ -130,7 +205,10 @@ const createOrder = async (req, res) => {
         });
 
         res.status(201).json({
-            message: "Order placed successfully",
+            success: true,
+            message: responseOrder.prescription.status === "pending"
+                ? "Order submitted for prescription verification"
+                : "Order created. Please complete payment within 30 minutes to reserve your stock",
             order: responseOrder
         });
 
@@ -161,13 +239,15 @@ const createOrder = async (req, res) => {
         const message = error.message;
 
         const statusCode =
-            message === "Medicine not found" ? 404 :
+            message === "Medicine not found" ||
+            message === "Customer not found" ? 404 :
             message.includes("Insufficient stock") ||
             message.includes("Invalid") ||
             message.includes("required") ||
             message.includes("Please add") ? 400 : 500;
 
         res.status(statusCode).json({
+            success: false,
             message
         });
 

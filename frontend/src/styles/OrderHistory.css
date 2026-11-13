@@ -1,0 +1,434 @@
+
+/* =========================================
+   1. ORDER HISTORY PAGE
+========================================= */
+
+.order-history-page {
+    min-height: 100vh;
+    padding: 0 7%;
+    background: #eef5f2;
+    color: #173d35;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.order-history-navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #c9e0d7;
+}
+
+.order-history-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #064e3b;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.order-history-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: #e1eee8;
+    color: #064e3b;
+    border: 1px solid #c9e0d7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.order-history-back:hover {
+    background: #064e3b;
+    color: #ffffff;
+}
+
+/* =========================================
+   3. PAGE HEADING
+========================================= */
+
+.order-history-heading {
+    margin: 40px 0 30px;
+}
+
+.order-history-heading > span {
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.order-history-heading h1 {
+    margin: 10px 0;
+    color: #064e3b;
+    font-size: 30px;
+}
+
+.order-history-heading p {
+    color: #526b63;
+    font-size: 14px;
+}
+
+/* =========================================
+   4. ORDER COUNT
+========================================= */
+
+.order-history-count {
+    margin-bottom: 18px;
+    color: #526b63;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================
+   5. ORDER LIST
+========================================= */
+
+.order-history-list {
+    padding-bottom: 40px;
+}
+
+.order-history-card {
+    margin-bottom: 22px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.05);
+}
+
+/* =========================================
+   6. ORDER HEADER
+========================================= */
+
+.order-history-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e1eee8;
+}
+
+.order-history-card-header > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.order-history-card-header span {
+    color: #82958d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.order-history-card-header strong {
+    color: #173d35;
+    font-size: 14px;
+}
+
+.order-history-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #526b63;
+    font-size: 13px;
+}
+
+/* =========================================
+   7. ORDER MEDICINES
+========================================= */
+
+.order-history-items {
+    padding: 12px 0;
+}
+
+.order-history-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e1eee8;
+}
+
+.order-history-item:last-child {
+    border-bottom: none;
+}
+
+.order-history-medicine-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #e1eee8;
+    color: #064e3b;
+    border-radius: 9px;
+}
+
+.order-history-medicine-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.order-history-medicine-info strong {
+    color: #173d35;
+    font-size: 14px;
+}
+
+.order-history-medicine-info span {
+    color: #82958d;
+    font-size: 12px;
+}
+
+.order-history-item-price {
+    color: #173d35;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   8. ORDER STATUS INFORMATION
+========================================= */
+
+.order-history-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid #e1eee8;
+    border-bottom: 1px solid #e1eee8;
+}
+
+.order-history-status-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-history-status-grid span {
+    color: #82958d;
+    font-size: 12px;
+}
+
+.order-history-status-grid strong {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #e1eee8;
+    color: #526b63;
+}
+
+/* =========================================
+   9. STATUS COLORS
+========================================= */
+
+.status-processing,
+.status-paid,
+.status-approved,
+.status-delivered {
+    background: #e1eee8 !important;
+    color: #064e3b !important;
+}
+
+.status-pending_verification,
+.status-pending {
+    background: #fff0df !important;
+    color: #a34b08 !important;
+}
+
+.status-shipped {
+    background: #e1eee8 !important;
+    color: #0f766e !important;
+}
+
+.status-rejected,
+.status-cancelled,
+.status-failed,
+.status-refunded {
+    background: #fff0ed !important;
+    color: #c24136 !important;
+}
+
+/* =========================================
+   10. ORDER TOTAL
+========================================= */
+
+.order-history-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 18px;
+}
+
+.order-history-total span {
+    color: #526b63;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-history-total strong {
+    color: #008f68;
+    font-size: 20px;
+}
+
+/* =========================================
+   11. EMPTY STATE
+========================================= */
+
+.order-history-empty {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 12px;
+    text-align: center;
+    color: #0f766e;
+}
+
+.order-history-empty h2 {
+    margin: 17px 0 9px;
+    color: #064e3b;
+    font-size: 21px;
+}
+
+.order-history-empty p {
+    max-width: 380px;
+    color: #526b63;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.order-history-empty a {
+    margin-top: 20px;
+    padding: 11px 20px;
+    background: #064e3b;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.order-history-empty a:hover {
+    background: #0f766e;
+}
+
+/* =========================================
+   12. LOADING AND ERROR STATES
+========================================= */
+
+.order-history-message {
+    padding: 50px 20px;
+    text-align: center;
+    color: #0f766e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-history-error {
+    padding: 18px;
+    background: #fff0ed;
+    border: 1px solid #ffc9bd;
+    border-radius: 8px;
+    color: #c24136;
+    font-size: 14px;
+}
+
+/* =========================================
+   13. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 850px) {
+    .order-history-page {
+        padding: 0 5%;
+    }
+
+    .order-history-status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   14. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 550px) {
+    .order-history-page {
+        padding: 0 16px;
+    }
+
+    .order-history-navbar {
+        min-height: 70px;
+    }
+
+    .order-history-logo {
+        font-size: 20px;
+    }
+
+    .order-history-back {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .order-history-heading {
+        margin: 30px 0 22px;
+    }
+
+    .order-history-heading h1 {
+        font-size: 25px;
+    }
+
+    .order-history-card {
+        padding: 17px;
+    }
+
+    .order-history-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .order-history-status-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .order-history-total strong {
+        font-size: 18px;
+    }
+
+    .order-history-item {
+        gap: 10px;
+    }
+
+    .order-history-medicine-info strong {
+        font-size: 13px;
+    }
+
+    .order-history-item-price {
+        font-size: 12px;
+    }
+}

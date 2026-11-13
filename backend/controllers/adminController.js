@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
@@ -18,6 +19,7 @@ const getAllUsers = async (req, res) => {
             success: true,
             users
         });
+
     } catch (error) {
         res.status(500).json({
             message: error.message
@@ -37,6 +39,7 @@ const getAllOrders = async (req, res) => {
             success: true,
             orders
         });
+
     } catch (error) {
         res.status(500).json({
             message: error.message
@@ -64,6 +67,7 @@ const getDashboardStats = async (req, res) => {
                 pendingPrescriptions
             }
         });
+
     } catch (error) {
         res.status(500).json({
             message: error.message
@@ -75,9 +79,11 @@ const getDashboardStats = async (req, res) => {
 const getExpiringBatches = async (req, res) => {
     try {
         const today = new Date();
-        const next30Days = new Date();
+        today.setHours(0, 0, 0, 0);
 
-        next30Days.setDate(today.getDate() + 30);
+        const next30Days = new Date(today);
+        next30Days.setDate(next30Days.getDate() + 30);
+        next30Days.setHours(23, 59, 59, 999);
 
         const batches = await Medicine.aggregate([
             {
@@ -115,13 +121,13 @@ const getExpiringBatches = async (req, res) => {
             count: batches.length,
             batches
         });
+
     } catch (error) {
         res.status(500).json({
             message: error.message
         });
     }
 };
-
 
 // Add a new batch to a medicine
 const addMedicineBatch = async (req, res) => {
@@ -207,6 +213,24 @@ const updateMedicineBatch = async (req, res) => {
             });
         }
 
+        // Prevent changing a batch referenced by an active reservation
+        const activeReservationExists = await Order.exists({
+            stockDeducted: true,
+            orderStatus: {
+                $in: [
+                    "pending_payment",
+                    "processing"
+                ]
+            },
+            "items.batchAllocations.batchId": batch._id
+        });
+
+        if (activeReservationExists) {
+            return res.status(409).json({
+                message: "This batch is reserved by an active order and cannot be modified right now"
+            });
+        }
+
         if (quantity !== undefined) {
             if (!Number.isInteger(quantity) || quantity < 0) {
                 return res.status(400).json({
@@ -262,6 +286,24 @@ const deleteMedicineBatch = async (req, res) => {
             });
         }
 
+        // Prevent deletion if an active order references this batch
+        const activeReservationExists = await Order.exists({
+            stockDeducted: true,
+            orderStatus: {
+                $in: [
+                    "pending_payment",
+                    "processing"
+                ]
+            },
+            "items.batchAllocations.batchId": batch._id
+        });
+
+        if (activeReservationExists) {
+            return res.status(409).json({
+                message: "This batch is reserved by an active order and cannot be deleted"
+            });
+        }
+
         batch.deleteOne();
 
         await medicine.save();
@@ -276,7 +318,6 @@ const deleteMedicineBatch = async (req, res) => {
         });
     }
 };
-
 
 // Create a pharmacist account
 const createPharmacist = async (req, res) => {
@@ -334,7 +375,6 @@ const createPharmacist = async (req, res) => {
 };
 
 // Update order status
-
 const updateOrderStatus = async (req, res) => {
     const session = await mongoose.startSession();
 
@@ -364,7 +404,16 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("ORDER_NOT_FOUND");
             }
 
-            // Check valid status transitions
+            // Payment must be completed before shipping or delivery
+            if (
+                (orderStatus === "shipped" ||
+                    orderStatus === "delivered") &&
+                order.paymentStatus !== "paid"
+            ) {
+                throw new Error("PAYMENT_NOT_COMPLETED");
+            }
+
+            // Validate shipping transition
             if (
                 orderStatus === "shipped" &&
                 order.orderStatus !== "processing"
@@ -372,6 +421,7 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("INVALID_SHIPPING_STATUS");
             }
 
+            // Validate delivery transition
             if (
                 orderStatus === "delivered" &&
                 order.orderStatus !== "shipped"
@@ -379,16 +429,25 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("INVALID_DELIVERY_STATUS");
             }
 
+            // Cancel an eligible order
             if (orderStatus === "cancelled") {
 
                 if (
-                    order.orderStatus !== "pending_verification" &&
-                    order.orderStatus !== "processing"
+                    ![
+                        "pending_verification",
+                        "pending_payment",
+                        "processing"
+                    ].includes(order.orderStatus)
                 ) {
                     throw new Error("ORDER_CANNOT_BE_CANCELLED");
                 }
 
-                // Restore deducted stock to original batches
+                // Do not cancel paid orders until refund handling exists
+                if (order.paymentStatus === "paid") {
+                    throw new Error("PAID_ORDER_REFUND_REQUIRED");
+                }
+
+                // Restore stock to the original batches exactly once
                 if (order.stockDeducted) {
 
                     for (const item of order.items) {
@@ -409,6 +468,10 @@ const updateOrderStatus = async (req, res) => {
 
                     order.stockDeducted = false;
                 }
+
+                // Clear reservation timestamps
+                order.stockReservedAt = null;
+                order.stockReservationExpiresAt = null;
             }
 
             order.orderStatus = orderStatus;
@@ -419,7 +482,10 @@ const updateOrderStatus = async (req, res) => {
         });
 
         res.status(200).json({
-            message: "Order status updated successfully",
+            success: true,
+            message: orderStatus === "cancelled"
+                ? "Order cancelled and reserved stock released successfully"
+                : "Order status updated successfully",
             order: updatedOrder
         });
 
@@ -432,13 +498,22 @@ const updateOrderStatus = async (req, res) => {
             });
         }
 
+        if (error.message === "PAID_ORDER_REFUND_REQUIRED") {
+            return res.status(400).json({
+                message: "This order has already been paid. Process the customer refund before cancelling it."
+            });
+        }
+
         if (
             error.message === "INVALID_SHIPPING_STATUS" ||
             error.message === "INVALID_DELIVERY_STATUS" ||
-            error.message === "ORDER_CANNOT_BE_CANCELLED"
+            error.message === "ORDER_CANNOT_BE_CANCELLED" ||
+            error.message === "PAYMENT_NOT_COMPLETED"
         ) {
             return res.status(400).json({
-                message: "Invalid order status transition"
+                message: error.message === "PAYMENT_NOT_COMPLETED"
+                    ? "Payment must be completed before shipping or delivery"
+                    : "Invalid order status transition"
             });
         }
 
@@ -457,8 +532,7 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
-
-
+// Export controller functions
 module.exports = {
     getAllUsers,
     getAllOrders,

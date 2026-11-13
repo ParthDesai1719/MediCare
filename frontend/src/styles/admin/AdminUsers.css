@@ -1,0 +1,200 @@
+
+.admin-users {
+    width: 100%;
+}
+
+.admin-users-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-users-heading h1 {
+    color: #173d35;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.admin-users-heading p {
+    color: #82958d;
+    font-size: 13px;
+}
+
+.admin-users-refresh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #064e3b;
+    color: #fff;
+    cursor: pointer;
+}
+
+.admin-users-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 22px;
+    background: #fff;
+    border: 1px solid #dcebe4;
+    border-radius: 11px;
+    color: #064e3b;
+}
+
+.admin-users-summary strong,
+.admin-users-summary span {
+    display: block;
+}
+
+.admin-users-summary strong {
+    font-size: 23px;
+}
+
+.admin-users-summary span {
+    margin-top: 4px;
+    color: #82958d;
+    font-size: 12px;
+}
+
+.admin-users-toolbar {
+    margin-bottom: 18px;
+}
+
+.admin-users-search {
+    max-width: 430px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid #c9e0d7;
+    border-radius: 9px;
+    color: #82958d;
+}
+
+.admin-users-search input {
+    width: 100%;
+    padding: 13px 0;
+    border: none;
+    outline: none;
+    color: #173d35;
+    background: transparent;
+    font-size: 13px;
+}
+
+.admin-users-table-wrapper {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #dcebe4;
+    border-radius: 11px;
+}
+
+.admin-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-users-table th {
+    padding: 16px;
+    background: #f5faf7;
+    color: #526b63;
+    font-size: 12px;
+}
+
+.admin-users-table td {
+    padding: 16px;
+    border-top: 1px solid #edf3ef;
+    color: #526b63;
+    font-size: 13px;
+}
+
+.admin-user-name,
+.admin-user-email {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-user-name strong {
+    color: #173d35;
+}
+
+.admin-user-table-avatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e1eee8;
+    color: #064e3b;
+    border-radius: 50%;
+}
+
+.admin-role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-role-badge.admin {
+    background: #f0eaff;
+    color: #8055ce;
+}
+
+.admin-role-badge.pharmacist {
+    background: #e1f4e9;
+    color: #16844b;
+}
+
+.admin-role-badge.customer {
+    background: #e7f0ff;
+    color: #3478d4;
+}
+
+.admin-user-id {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-users-empty {
+    padding: 35px !important;
+    text-align: center;
+    color: #82958d !important;
+}
+
+.admin-users-error {
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .admin-users-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-users-heading h1 {
+        font-size: 21px;
+    }
+
+    .admin-users-search {
+        max-width: 100%;
+    }
+}

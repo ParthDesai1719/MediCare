@@ -1,0 +1,477 @@
+
+/* =========================================
+   1. DASHBOARD PAGE
+========================================= */
+
+.customer-dashboard {
+    min-height: 100vh;
+    padding: 0 7%;
+    background: #eef5f2;
+    color: #173d35;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   2. DASHBOARD NAVBAR
+========================================= */
+
+.dashboard-navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #c9e0d7;
+}
+
+.dashboard-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #064e3b;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.dashboard-nav-actions > a {
+    color: #526b63;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dashboard-cart-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dashboard-nav-actions > a:hover {
+    color: #064e3b;
+}
+
+/* =========================================
+   3. CUSTOMER LOGOUT BUTTON
+========================================= */
+
+.dashboard-navbar .dashboard-nav-actions .dashboard-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    background-color: #fff0ed;
+    color: #c24136;
+    border: 1px solid #ffc9bd;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.dashboard-navbar .dashboard-nav-actions .dashboard-logout:hover {
+    background-color: #c24136;
+    color: #ffffff;
+    border-color: #c24136;
+    box-shadow: 0 4px 10px rgba(194, 65, 54, 0.15);
+}
+
+.dashboard-navbar .dashboard-nav-actions .dashboard-logout:active {
+    transform: scale(0.97);
+}
+
+.dashboard-navbar .dashboard-nav-actions .dashboard-logout svg {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   4. WELCOME SECTION
+========================================= */
+
+.dashboard-welcome {
+    margin: 35px 0 28px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(120deg, #064e3b, #0f766e);
+    border: 1px solid #0f766e;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(6, 78, 59, 0.14);
+}
+
+.dashboard-eyebrow {
+    color: #a7f3d0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.dashboard-welcome h1 {
+    color: #ffffff;
+    font-size: 30px;
+    margin: 12px 0 8px;
+}
+
+.dashboard-welcome p {
+    color: #d5e9e1;
+    font-size: 14px;
+}
+
+.dashboard-welcome-icon {
+    width: 105px;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #064e3b;
+}
+
+/* =========================================
+   5. DASHBOARD CONTENT
+========================================= */
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.dashboard-card {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(6, 78, 59, 0.07);
+}
+
+.dashboard-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: #064e3b;
+}
+
+.dashboard-card-heading h2 {
+    color: #173d35;
+    font-size: 18px;
+}
+
+/* =========================================
+   6. ACCOUNT INFORMATION
+========================================= */
+
+.dashboard-info-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.dashboard-info-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #064e3b;
+    color: #ffffff;
+}
+
+.dashboard-info-row div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.dashboard-info-row span {
+    color: #82958d;
+    font-size: 12px;
+}
+
+.dashboard-info-row strong {
+    color: #173d35;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-role {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #e1eee8;
+    color: #064e3b;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   7. SAVED ADDRESS
+========================================= */
+
+.dashboard-address {
+    padding: 16px;
+    margin-bottom: 17px;
+    background: #eef5f2;
+    border: 1px solid #c9e0d7;
+    border-radius: 8px;
+    line-height: 1.7;
+}
+
+.dashboard-address strong {
+    color: #173d35;
+    font-size: 14px;
+}
+
+.dashboard-address p {
+    color: #526b63;
+    font-size: 13px;
+}
+
+.dashboard-empty-address {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #82958d;
+    text-align: center;
+}
+
+.dashboard-empty-address p {
+    font-size: 13px;
+}
+
+.dashboard-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #064e3b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard-text-link:hover {
+    color: #f97316;
+}
+
+/* =========================================
+   8. QUICK ACTIONS
+========================================= */
+
+.dashboard-quick-section {
+    margin-top: 35px;
+}
+
+.dashboard-quick-section > h2 {
+    color: #064e3b;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.dashboard-action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-action-card {
+    position: relative;
+    padding: 23px;
+    min-height: 175px;
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 11px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.dashboard-action-card:hover {
+    border-color: #0f766e;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(6, 78, 59, 0.10);
+}
+
+.dashboard-action-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    background: #064e3b;
+    color: #ffffff;
+}
+
+.dashboard-action-card:nth-child(2) .dashboard-action-icon {
+    background: #0f766e;
+}
+
+.dashboard-action-card:nth-child(3) .dashboard-action-icon {
+    background: #f97316;
+}
+
+.dashboard-action-card h3 {
+    color: #173d35;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.dashboard-action-card p {
+    color: #526b63;
+    font-size: 12px;
+}
+
+.dashboard-action-card > svg {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    color: #008f68;
+}
+
+/* =========================================
+   9. DASHBOARD FOOTER
+========================================= */
+
+.dashboard-footer {
+    padding: 35px 0 25px;
+    margin-top: 25px;
+    border-top: 1px solid #c9e0d7;
+    text-align: center;
+    color: #82958d;
+    font-size: 12px;
+}
+
+/* =========================================
+   10. LOADING STATE
+========================================= */
+
+.customer-dashboard-loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef5f2;
+    color: #064e3b;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =========================================
+   11. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 850px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-action-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   12. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 550px) {
+    .customer-dashboard {
+        padding: 0 16px;
+    }
+
+    .dashboard-navbar {
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 14px 0;
+    }
+
+    .dashboard-nav-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .dashboard-nav-actions > a {
+        font-size: 12px;
+    }
+
+    .dashboard-navbar .dashboard-nav-actions .dashboard-logout {
+        padding: 8px 11px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .dashboard-welcome {
+        padding: 23px 18px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-welcome p {
+        line-height: 1.6;
+    }
+
+    .dashboard-welcome-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .dashboard-welcome-icon svg {
+        width: 40px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-action-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   13. HOME BUTTON
+========================================= */
+
+.dashboard-home-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    background: #064e3b;
+    color: #ffffff !important;
+    border: 1px solid #064e3b;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.dashboard-home-link:hover {
+    background: #0f766e;
+    color: #ffffff !important;
+    border-color: #0f766e;
+}

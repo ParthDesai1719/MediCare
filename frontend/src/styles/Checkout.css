@@ -1,0 +1,510 @@
+
+/* =========================================
+   1. CHECKOUT PAGE LAYOUT
+========================================= */
+
+.checkout-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px clamp(20px, 5vw, 80px) 60px;
+    background: #eef5f2;
+    color: #173d35;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   2. PAGE HEADER AND NAVIGATION
+========================================= */
+
+.checkout-header {
+    text-align: center;
+    margin: 25px auto 35px;
+}
+
+.checkout-header h1 {
+    font-size: 32px;
+    margin: 15px 0 8px;
+    color: #064e3b;
+}
+
+.checkout-header p {
+    color: #526b63;
+    font-size: 14px;
+}
+
+.checkout-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #064e3b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.checkout-back:hover {
+    color: #f97316;
+}
+
+.checkout-loading {
+    text-align: center;
+    padding: 50px;
+    color: #526b63;
+}
+
+/* =========================================
+   3. CHECKOUT MAIN LAYOUT
+========================================= */
+
+.checkout-layout {
+    max-width: 1250px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
+    align-items: start;
+    gap: 25px;
+}
+
+.checkout-main {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* =========================================
+   4. CHECKOUT CARDS
+========================================= */
+
+.checkout-card,
+.checkout-summary {
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(6, 78, 59, 0.07);
+}
+
+.checkout-section-heading,
+.checkout-summary-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #064e3b;
+    margin-bottom: 22px;
+}
+
+.checkout-section-heading h2,
+.checkout-summary-heading h2 {
+    color: #173d35;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.checkout-section-heading p {
+    color: #82958d;
+    font-size: 13px;
+}
+
+/* =========================================
+   5. CUSTOMER PROFILE
+========================================= */
+
+.checkout-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #eef5f2;
+    border: 1px solid #c9e0d7;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 22px;
+}
+
+.checkout-profile strong {
+    font-size: 15px;
+    color: #173d35;
+}
+
+.checkout-profile span {
+    color: #526b63;
+    font-size: 13px;
+}
+
+/* =========================================
+   6. DELIVERY ADDRESS FORM
+========================================= */
+
+.checkout-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.checkout-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checkout-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.checkout-field label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #173d35;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #c9e0d7;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #173d35;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    border-color: #0f766e;
+}
+
+.checkout-field input::placeholder,
+.checkout-field textarea::placeholder {
+    color: #82958d;
+}
+
+.checkout-field textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+/* =========================================
+   7. PRESCRIPTION UPLOAD
+========================================= */
+
+.prescription-upload {
+    min-height: 145px;
+    border: 2px dashed #0f766e;
+    background: #eef5f2;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #064e3b;
+    cursor: pointer;
+    text-align: center;
+    padding: 20px;
+}
+
+.prescription-upload:hover {
+    background: #e1eee8;
+    border-color: #064e3b;
+}
+
+.prescription-upload strong {
+    color: #173d35;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.prescription-upload span {
+    color: #526b63;
+    font-size: 12px;
+}
+
+/* =========================================
+   8. ORDER SUMMARY
+========================================= */
+
+.checkout-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.checkout-summary-heading {
+    margin-bottom: 20px;
+}
+
+.checkout-summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #dce9e3;
+}
+
+.checkout-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.checkout-summary-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.checkout-summary-item strong {
+    font-size: 13px;
+    color: #173d35;
+}
+
+.checkout-summary-item span {
+    font-size: 12px;
+    color: #526b63;
+}
+
+.checkout-summary-item small {
+    font-size: 11px;
+    color: #a34b08;
+    background: #fff0df;
+    padding: 3px 6px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.checkout-summary-row,
+.checkout-summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.checkout-summary-row {
+    color: #526b63;
+}
+
+.checkout-summary-total {
+    border-top: 1px solid #dce9e3;
+    margin-top: 5px;
+    padding-top: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #173d35;
+}
+
+.checkout-summary-total strong {
+    color: #008f68;
+}
+
+/* =========================================
+   9. CHECKOUT BUTTONS AND MESSAGES
+========================================= */
+
+.checkout-place-order,
+.checkout-primary-btn {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 7px;
+    background: #064e3b;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.checkout-place-order:hover,
+.checkout-primary-btn:hover {
+    background: #0f766e;
+}
+
+.checkout-place-order:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.checkout-security {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    color: #526b63;
+    font-size: 12px;
+}
+
+.checkout-security svg {
+    color: #008f68;
+}
+
+.checkout-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #fff0ed;
+    border: 1px solid #ffc9bd;
+    color: #c24136;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+/* =========================================
+   10. EMPTY CART
+========================================= */
+
+.checkout-empty {
+    max-width: 450px;
+    margin: 90px auto;
+    text-align: center;
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 13px;
+    border: 1px solid #c9e0d7;
+    box-shadow: 0 5px 18px rgba(6, 78, 59, 0.07);
+}
+
+.checkout-empty svg {
+    color: #064e3b;
+    margin: 0 auto 20px;
+}
+
+.checkout-empty h2 {
+    margin-bottom: 10px;
+    color: #064e3b;
+}
+
+.checkout-empty p {
+    color: #526b63;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   11. ORDER CONFIRMATION
+========================================= */
+
+.checkout-success {
+    max-width: 600px;
+    margin: 65px auto;
+    background: #ffffff;
+    border: 1px solid #c9e0d7;
+    border-radius: 14px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(6, 78, 59, 0.07);
+}
+
+.checkout-success-icon {
+    color: #008f68;
+    margin-bottom: 18px;
+}
+
+.checkout-success h1 {
+    color: #064e3b;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.checkout-success > p {
+    color: #526b63;
+    font-size: 14px;
+}
+
+.checkout-order-info {
+    margin: 25px 0;
+    padding: 18px;
+    background: #eef5f2;
+    border: 1px solid #c9e0d7;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.checkout-order-info > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.checkout-order-info span {
+    color: #526b63;
+}
+
+.checkout-order-info strong {
+    color: #173d35;
+    text-align: right;
+    word-break: break-word;
+}
+
+.checkout-status-note {
+    background: #eef5f2;
+    border: 1px solid #c9e0d7;
+    color: #173d35;
+    border-radius: 8px;
+    padding: 13px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   12. RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 850px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 550px) {
+    .checkout-page {
+        padding: 25px 15px 45px;
+    }
+
+    .checkout-card,
+    .checkout-summary {
+        padding: 18px;
+    }
+
+    .checkout-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-field.full-width {
+        grid-column: auto;
+    }
+
+    .checkout-header h1 {
+        font-size: 27px;
+    }
+
+    .checkout-order-info > div {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .checkout-order-info strong {
+        text-align: left;
+    }
+}

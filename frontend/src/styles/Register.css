@@ -1,0 +1,213 @@
+
+/* ========================================
+   1. REGISTRATION PAGE
+======================================== */
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef5f2;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   2. REGISTRATION CARD
+======================================== */
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    padding: 38px;
+    border: 1px solid #c9e0d7;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(6, 78, 59, 0.09);
+    box-sizing: border-box;
+}
+
+/* ========================================
+   3. LOGO
+======================================== */
+
+.register-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #064e3b;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   4. HEADING
+======================================== */
+
+.register-card h2 {
+    text-align: center;
+    color: #064e3b;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.register-subtitle {
+    text-align: center;
+    color: #526b63;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   5. INPUT GROUPS
+======================================== */
+
+.register-input-group {
+    margin-bottom: 17px;
+}
+
+.register-input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #173d35;
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   6. INPUT FIELDS
+======================================== */
+
+.register-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #c9e0d7;
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 46px;
+    color: #0f766e;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-input:focus-within {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.10);
+}
+
+.register-input input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: #173d35;
+}
+
+.register-input input::placeholder {
+    color: #82958d;
+}
+
+/* ========================================
+   7. PASSWORD VISIBILITY BUTTON
+======================================== */
+
+.register-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #526b63;
+    cursor: pointer;
+}
+
+.register-password-toggle:hover {
+    color: #064e3b;
+}
+
+/* ========================================
+   8. REGISTER BUTTON
+======================================== */
+
+.register-submit-btn {
+    width: 100%;
+    height: 48px;
+    background: #064e3b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s ease;
+}
+
+.register-submit-btn:hover {
+    background: #0f766e;
+}
+
+.register-submit-btn:disabled {
+    background: #82958d;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   9. LOGIN LINK
+======================================== */
+
+.register-login-link {
+    text-align: center;
+    font-size: 14px;
+    color: #526b63;
+    margin-top: 23px;
+}
+
+.register-login-link a {
+    color: #064e3b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-login-link a:hover {
+    color: #f97316;
+    text-decoration: underline;
+}
+
+/* ========================================
+   10. BACK TO HOME
+======================================== */
+
+.register-back-home {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    color: #526b63;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.register-back-home:hover {
+    color: #f97316;
+}
+
+/* ========================================
+   11. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 28px 22px;
+    }
+
+    .register-card h2 {
+        font-size: 24px;
+    }
+}

@@ -7,7 +7,10 @@ const router = express.Router();
 const {
     getPendingPrescriptions,
     reviewPrescription,
-    viewPrescription
+    viewPrescription,
+    getDashboardStats,
+    getAllOrders,
+    updateOrderStatus
 } = require("../controllers/pharmacistController");
 
 // Import authentication middleware
@@ -16,7 +19,15 @@ const {
     pharmacistOnly
 } = require("../middleware/authMiddleware");
 
-// Get all pending prescriptions
+// Dashboard statistics
+router.get(
+    "/dashboard-stats",
+    protect,
+    pharmacistOnly,
+    getDashboardStats
+);
+
+// Pending prescriptions
 router.get(
     "/pending-prescriptions",
     protect,
@@ -39,5 +50,20 @@ router.get(
     viewPrescription
 );
 
-// Export router
+// Get all orders
+router.get(
+    "/orders",
+    protect,
+    pharmacistOnly,
+    getAllOrders
+);
+
+// Update order status
+router.put(
+    "/orders/:id/status",
+    protect,
+    pharmacistOnly,
+    updateOrderStatus
+);
+
 module.exports = router;

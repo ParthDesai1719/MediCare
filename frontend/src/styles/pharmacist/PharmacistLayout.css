@@ -1,0 +1,263 @@
+
+.pharmacist-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #eef5f2;
+    color: #173d35;
+}
+
+/* Sidebar */
+
+.pharmacist-sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #064e3b;
+    color: #ffffff;
+    padding: 25px 17px;
+}
+
+.pharmacist-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 10px 30px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.pharmacist-sidebar-brand svg {
+    color: #ffffff;
+}
+
+.pharmacist-sidebar-label {
+    padding: 0 11px;
+    margin-bottom: 14px;
+    color: #a9c9bd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.pharmacist-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.pharmacist-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 9px;
+    color: #d4e7df;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pharmacist-nav-link:hover {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+}
+
+.pharmacist-nav-link.active {
+    background: #ffffff;
+    color: #064e3b;
+    font-weight: 700;
+}
+
+.pharmacist-nav-link svg {
+    flex-shrink: 0;
+}
+
+/* Sidebar Logout */
+
+.pharmacist-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.pharmacist-logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.pharmacist-logout-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Main Content */
+
+.pharmacist-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+
+.pharmacist-topbar {
+    min-height: 85px;
+    padding: 15px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #c9e0d7;
+}
+
+.pharmacist-topbar-heading h2 {
+    color: #173d35;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.pharmacist-topbar-heading p {
+    color: #82958d;
+    font-size: 12px;
+}
+
+.pharmacist-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.pharmacist-notification-btn {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c9e0d7;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #526b63;
+}
+
+.pharmacist-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pharmacist-user-avatar {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e1eee8;
+    color: #064e3b;
+}
+
+.pharmacist-user strong,
+.pharmacist-user span {
+    display: block;
+}
+
+.pharmacist-user strong {
+    font-size: 13px;
+    color: #173d35;
+}
+
+.pharmacist-user span {
+    margin-top: 3px;
+    color: #82958d;
+    font-size: 11px;
+}
+
+/* Page Content */
+
+.pharmacist-page-content {
+    flex: 1;
+    padding: 30px 35px;
+    min-width: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .pharmacist-layout {
+        flex-direction: column;
+    }
+
+    .pharmacist-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .pharmacist-sidebar-brand {
+        padding: 5px 5px 15px;
+        font-size: 22px;
+    }
+
+    .pharmacist-sidebar-label {
+        display: none;
+    }
+
+    .pharmacist-sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .pharmacist-nav-link {
+        flex: 0 0 auto;
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    .pharmacist-sidebar-bottom {
+        display: none;
+    }
+
+    .pharmacist-topbar {
+        padding: 15px 18px;
+    }
+
+    .pharmacist-topbar-heading h2 {
+        font-size: 16px;
+    }
+
+    .pharmacist-topbar-heading p {
+        font-size: 11px;
+    }
+
+    .pharmacist-topbar-actions {
+        gap: 10px;
+    }
+
+    .pharmacist-user span {
+        display: none;
+    }
+
+    .pharmacist-page-content {
+        padding: 22px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pharmacist-user strong {
+        display: none;
+    }
+}

@@ -2,54 +2,50 @@
 const mongoose = require("mongoose");
 
 // Track which batches supplied an order item
-const batchAllocationSchema = new mongoose.Schema(
-    {
-        batchId: {
-            type: mongoose.Schema.Types.ObjectId,
-            required: true
-        },
+const batchAllocationSchema = new mongoose.Schema({
+    batchId: {
+        type: mongoose.Schema.Types.ObjectId,
+        required: true
+    },
 
-        batchNumber: {
-            type: String,
-            required: true
-        },
+    batchNumber: {
+        type: String,
+        required: true
+    },
 
-        quantity: {
-            type: Number,
-            required: true,
-            min: 1
-        }
+    quantity: {
+        type: Number,
+        required: true,
+        min: 1
     }
-);
+});
 
 // Define individual order item schema
-const orderItemSchema = new mongoose.Schema(
-    {
-        medicine: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Medicine",
-            required: true
-        },
+const orderItemSchema = new mongoose.Schema({
+    medicine: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Medicine",
+        required: true
+    },
 
-        quantity: {
-            type: Number,
-            required: true,
-            min: 1
-        },
+    quantity: {
+        type: Number,
+        required: true,
+        min: 1
+    },
 
-        price: {
-            type: Number,
-            required: true,
-            min: 0
-        },
+    price: {
+        type: Number,
+        required: true,
+        min: 0
+    },
 
-        // Record the exact batches used for this item
-        batchAllocations: {
-            type: [batchAllocationSchema],
-            default: []
-        }
+    // Record the exact batches used for this item
+    batchAllocations: {
+        type: [batchAllocationSchema],
+        default: []
     }
-);
+});
 
 // Define prescription schema
 const prescriptionSchema = new mongoose.Schema(
@@ -86,6 +82,39 @@ const prescriptionSchema = new mongoose.Schema(
     }
 );
 
+// Define delivery address snapshot schema
+const deliveryAddressSchema = new mongoose.Schema(
+    {
+        phone: {
+            type: String,
+            required: true
+        },
+
+        addressLine: {
+            type: String,
+            required: true
+        },
+
+        city: {
+            type: String,
+            required: true
+        },
+
+        state: {
+            type: String,
+            required: true
+        },
+
+        pincode: {
+            type: String,
+            required: true
+        }
+    },
+    {
+        _id: false
+    }
+);
+
 // Define main Order Schema
 const orderSchema = new mongoose.Schema(
     {
@@ -100,6 +129,12 @@ const orderSchema = new mongoose.Schema(
             required: true
         },
 
+        // Delivery address saved with this particular order
+        deliveryAddress: {
+            type: deliveryAddressSchema,
+            required: true
+        },
+
         prescription: {
             type: prescriptionSchema,
             default: () => ({})
@@ -111,33 +146,87 @@ const orderSchema = new mongoose.Schema(
             min: 0
         },
 
+        // Order lifecycle
         orderStatus: {
             type: String,
             enum: [
+                "pending_payment",
                 "pending_verification",
                 "processing",
                 "shipped",
                 "delivered",
                 "cancelled"
             ],
-            default: "pending_verification"
+            default: "pending_payment"
         },
 
+        // Payment lifecycle
         paymentStatus: {
             type: String,
             enum: ["pending", "paid", "failed", "refunded"],
             default: "pending"
         },
 
+        // Razorpay transaction information
+        razorpayOrderId: {
+            type: String,
+            default: ""
+        },
+
+        razorpayPaymentId: {
+            type: String,
+            default: ""
+        },
+
+        razorpaySignature: {
+            type: String,
+            default: ""
+        },
+
+        paymentFailedReason: {
+            type: String,
+            default: ""
+        },
+
+        paymentAttempts: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+
+        paymentVerifiedAt: {
+            type: Date,
+            default: null
+        },
+
+        // Inventory tracking
         stockDeducted: {
             type: Boolean,
             default: false
+        },
+
+        // Stock reservation tracking
+        stockReservedAt: {
+            type: Date,
+            default: null
+        },
+
+        stockReservationExpiresAt: {
+            type: Date,
+            default: null
         }
     },
     {
         timestamps: true
     }
 );
+
+// Index for finding expired unpaid stock reservations
+orderSchema.index({
+    stockReservationExpiresAt: 1,
+    orderStatus: 1,
+    paymentStatus: 1
+});
 
 // Create and export Order Model
 const Order = mongoose.model("Order", orderSchema);
