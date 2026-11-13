@@ -1,0 +1,29 @@
+﻿========================================
+MEDICARE - BACKEND PROJECT STRUCTURE
+Generated: 11/13/2026 02:56:25
+========================================
+config
+controllers
+middleware
+models
+routes
+.env
+package-lock.json
+package.json
+server.js
+config\db.js
+controllers\adminController.js
+controllers\authController.js
+controllers\medicineController.js
+controllers\orderController.js
+controllers\pharmacistController.js
+middleware\authMiddleware.js
+middleware\uploadMiddleware.js
+models\Medicine.js
+models\Order.js
+models\User.js
+routes\adminRoutes.js
+routes\authRoutes.js
+routes\medicineRoutes.js
+routes\orderRoutes.js
+routes\pharmacistRoutes.js

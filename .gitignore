@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+backend/uploads/prescriptions/*
+!backend/uploads/prescriptions/.gitkeep
+
+dist/
+build/
+.DS_Store
