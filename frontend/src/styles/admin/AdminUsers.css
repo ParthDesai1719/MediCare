@@ -12,13 +12,13 @@
 }
 
 .admin-users-heading h1 {
-    color: #173d35;
+    color: #0d3342;
     font-size: 25px;
     margin-bottom: 7px;
 }
 
 .admin-users-heading p {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 13px;
 }
 
@@ -29,7 +29,7 @@
     padding: 11px 16px;
     border: none;
     border-radius: 8px;
-    background: #064e3b;
+    background: #004b66;
     color: #fff;
     cursor: pointer;
 }
@@ -41,9 +41,9 @@
     padding: 20px;
     margin-bottom: 22px;
     background: #fff;
-    border: 1px solid #dcebe4;
+    border: 1px solid #cfe8f0;
     border-radius: 11px;
-    color: #064e3b;
+    color: #004b66;
 }
 
 .admin-users-summary strong,
@@ -57,7 +57,7 @@
 
 .admin-users-summary span {
     margin-top: 4px;
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 12px;
 }
 
@@ -72,9 +72,9 @@
     gap: 10px;
     padding: 0 14px;
     background: #fff;
-    border: 1px solid #c9e0d7;
+    border: 1px solid #bde0eb;
     border-radius: 9px;
-    color: #82958d;
+    color: #7c9aa6;
 }
 
 .admin-users-search input {
@@ -82,7 +82,7 @@
     padding: 13px 0;
     border: none;
     outline: none;
-    color: #173d35;
+    color: #0d3342;
     background: transparent;
     font-size: 13px;
 }
@@ -90,7 +90,7 @@
 .admin-users-table-wrapper {
     overflow-x: auto;
     background: #fff;
-    border: 1px solid #dcebe4;
+    border: 1px solid #cfe8f0;
     border-radius: 11px;
 }
 
@@ -104,14 +104,14 @@
 .admin-users-table th {
     padding: 16px;
     background: #f5faf7;
-    color: #526b63;
+    color: #466c7c;
     font-size: 12px;
 }
 
 .admin-users-table td {
     padding: 16px;
     border-top: 1px solid #edf3ef;
-    color: #526b63;
+    color: #466c7c;
     font-size: 13px;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .admin-user-name strong {
-    color: #173d35;
+    color: #0d3342;
 }
 
 .admin-user-table-avatar {
@@ -132,8 +132,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e1eee8;
-    color: #064e3b;
+    background: #ddf0f6;
+    color: #004b66;
     border-radius: 50%;
 }
 
@@ -172,7 +172,7 @@
 .admin-users-empty {
     padding: 35px !important;
     text-align: center;
-    color: #82958d !important;
+    color: #7c9aa6 !important;
 }
 
 .admin-users-error {

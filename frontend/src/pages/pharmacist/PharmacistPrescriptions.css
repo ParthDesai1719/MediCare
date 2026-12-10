@@ -1,7 +1,7 @@
 
 .pharmacist-prescriptions {
     width: 100%;
-    color: #173c32;
+    color: #0d3342;
 }
 
 .prescriptions-heading {
@@ -19,13 +19,13 @@
 }
 
 .prescriptions-heading p {
-    color: #71847c;
+    color: #648694;
     font-size: 14px;
     margin: 0;
 }
 
 .prescriptions-refresh-btn {
-    background: #064e3b;
+    background: #004b66;
     color: white;
     border: none;
     padding: 11px 18px;
@@ -36,7 +36,7 @@
 }
 
 .prescriptions-refresh-btn:hover {
-    background: #0f766e;
+    background: #006d8f;
 }
 
 .prescriptions-refresh-btn:disabled {
@@ -49,26 +49,26 @@
     align-items: center;
     justify-content: space-between;
     background: #ffffff;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 22px;
-    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 3px 12px rgba(0, 75, 102, 0.04);
 }
 
 .prescriptions-summary span {
-    color: #71847c;
+    color: #648694;
     font-size: 13px;
 }
 
 .prescriptions-summary h2 {
-    color: #064e3b;
+    color: #004b66;
     font-size: 30px;
     margin: 8px 0 0;
 }
 
 .prescriptions-summary-icon {
-    background: #eef5f2;
+    background: #edf7fa;
     padding: 12px;
     border-radius: 10px;
     font-size: 26px;
@@ -81,10 +81,10 @@
 
 .prescription-card {
     background: #ffffff;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 12px;
     padding: 22px;
-    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 3px 12px rgba(0, 75, 102, 0.04);
 }
 
 .prescription-card-header {
@@ -105,7 +105,7 @@
 
 .prescription-order-info strong {
     font-size: 14px;
-    color: #173c32;
+    color: #0d3342;
 }
 
 .prescription-pending-badge {
@@ -118,7 +118,7 @@
 }
 
 .prescription-date {
-    color: #71847c;
+    color: #648694;
     font-size: 12px;
 }
 
@@ -131,12 +131,12 @@
 
 .prescription-customer strong {
     font-size: 14px;
-    color: #173c32;
+    color: #0d3342;
 }
 
 .prescription-customer span {
     font-size: 12px;
-    color: #91a29a;
+    color: #8ca8b4;
 }
 
 .prescription-details {
@@ -145,8 +145,8 @@
     flex-wrap: wrap;
     gap: 35px;
     padding: 15px 0;
-    border-top: 1px solid #edf2ef;
-    border-bottom: 1px solid #edf2ef;
+    border-top: 1px solid #edf7fa;
+    border-bottom: 1px solid #edf7fa;
 }
 
 .prescription-details div {
@@ -156,12 +156,12 @@
 }
 
 .prescription-details span {
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 11px;
 }
 
 .prescription-details strong {
-    color: #36584c;
+    color: #23576b;
     font-size: 13px;
     text-transform: capitalize;
 }
@@ -200,12 +200,12 @@
 }
 
 .prescription-approve-btn {
-    background: #064e3b;
+    background: #004b66;
     color: #ffffff;
 }
 
 .prescription-approve-btn:hover {
-    background: #0f766e;
+    background: #006d8f;
 }
 
 .prescription-reject-btn {
@@ -236,7 +236,7 @@
 .prescription-reject-panel textarea {
     width: 100%;
     box-sizing: border-box;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 7px;
     padding: 11px;
     font-family: inherit;
@@ -246,7 +246,7 @@
 }
 
 .prescription-reject-panel textarea:focus {
-    border-color: #0f766e;
+    border-color: #006d8f;
 }
 
 .prescription-reject-actions {
@@ -259,7 +259,7 @@
 
 .prescription-cancel-btn {
     background: #f1f5f3;
-    color: #36584c;
+    color: #23576b;
 }
 
 .prescription-cancel-btn:hover {
@@ -268,7 +268,7 @@
 
 .prescriptions-empty {
     background: #ffffff;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 12px;
     padding: 55px 20px;
     text-align: center;
@@ -281,13 +281,13 @@
 }
 
 .prescriptions-empty h3 {
-    color: #173c32;
+    color: #0d3342;
     margin: 0 0 8px;
     font-size: 18px;
 }
 
 .prescriptions-empty p {
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 13px;
     margin: 0;
 }
@@ -295,7 +295,7 @@
 .prescriptions-message {
     padding: 35px;
     text-align: center;
-    color: #71847c;
+    color: #648694;
     font-size: 14px;
 }
 

@@ -3,8 +3,8 @@
 .order-history-page {
     min-height: 100vh;
     padding: 0 7%;
-    background: #eef5f2;
-    color: #173d35;
+    background: #edf7fa;
+    color: #0d3342;
     font-family: Arial, sans-serif;
 }
 
@@ -13,14 +13,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #c9e0d7;
+    border-bottom: 1px solid #bde0eb;
 }
 
 .order-history-logo {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    color: #064e3b;
+    color: #004b66;
     font-size: 23px;
     font-weight: 700;
     text-decoration: none;
@@ -31,9 +31,9 @@
     align-items: center;
     gap: 8px;
     padding: 10px 15px;
-    background: #e1eee8;
-    color: #064e3b;
-    border: 1px solid #c9e0d7;
+    background: #ddf0f6;
+    color: #004b66;
+    border: 1px solid #bde0eb;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 600;
@@ -42,7 +42,7 @@
 }
 
 .order-history-back:hover {
-    background: #064e3b;
+    background: #004b66;
     color: #ffffff;
 }
 
@@ -51,7 +51,7 @@
 }
 
 .order-history-heading > span {
-    color: #0f766e;
+    color: #006d8f;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.2px;
@@ -59,18 +59,18 @@
 
 .order-history-heading h1 {
     margin: 10px 0;
-    color: #064e3b;
+    color: #004b66;
     font-size: 30px;
 }
 
 .order-history-heading p {
-    color: #526b63;
+    color: #466c7c;
     font-size: 14px;
 }
 
 .order-history-count {
     margin-bottom: 18px;
-    color: #526b63;
+    color: #466c7c;
     font-size: 14px;
     font-weight: 600;
 }
@@ -83,9 +83,9 @@
     margin-bottom: 22px;
     padding: 24px;
     background: #ffffff;
-    border: 1px solid #c9e0d7;
+    border: 1px solid #bde0eb;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(6, 78, 59, 0.05);
+    box-shadow: 0 4px 15px rgba(0, 75, 102, 0.05);
 }
 
 .order-history-card-header {
@@ -94,7 +94,7 @@
     justify-content: space-between;
     gap: 15px;
     padding-bottom: 18px;
-    border-bottom: 1px solid #e1eee8;
+    border-bottom: 1px solid #ddf0f6;
 }
 
 .order-history-card-header > div:first-child {
@@ -104,14 +104,14 @@
 }
 
 .order-history-card-header span {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.5px;
 }
 
 .order-history-card-header strong {
-    color: #173d35;
+    color: #0d3342;
     font-size: 14px;
 }
 
@@ -119,7 +119,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #526b63;
+    color: #466c7c;
     font-size: 13px;
 }
 
@@ -132,7 +132,7 @@
     align-items: center;
     gap: 14px;
     padding: 12px 0;
-    border-bottom: 1px solid #e1eee8;
+    border-bottom: 1px solid #ddf0f6;
 }
 
 .order-history-item:last-child {
@@ -146,8 +146,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: #e1eee8;
-    color: #064e3b;
+    background: #ddf0f6;
+    color: #004b66;
     border-radius: 9px;
 }
 
@@ -160,17 +160,17 @@
 }
 
 .order-history-medicine-info strong {
-    color: #173d35;
+    color: #0d3342;
     font-size: 14px;
 }
 
 .order-history-medicine-info span {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 12px;
 }
 
 .order-history-item-price {
-    color: #173d35;
+    color: #0d3342;
     font-size: 14px;
     white-space: nowrap;
 }
@@ -180,8 +180,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
     padding: 18px 0;
-    border-top: 1px solid #e1eee8;
-    border-bottom: 1px solid #e1eee8;
+    border-top: 1px solid #ddf0f6;
+    border-bottom: 1px solid #ddf0f6;
 }
 
 .order-history-status-grid > div {
@@ -191,7 +191,7 @@
 }
 
 .order-history-status-grid span {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 12px;
 }
 
@@ -202,16 +202,16 @@
     border-radius: 20px;
     font-size: 11px;
     font-weight: 600;
-    background: #e1eee8;
-    color: #526b63;
+    background: #ddf0f6;
+    color: #466c7c;
 }
 
 .status-processing,
 .status-paid,
 .status-approved,
 .status-delivered {
-    background: #e1eee8 !important;
-    color: #064e3b !important;
+    background: #ddf0f6 !important;
+    color: #004b66 !important;
 }
 
 .status-pending_verification,
@@ -221,8 +221,8 @@
 }
 
 .status-shipped {
-    background: #e1eee8 !important;
-    color: #0f766e !important;
+    background: #ddf0f6 !important;
+    color: #006d8f !important;
 }
 
 .status-rejected,
@@ -241,13 +241,13 @@
 }
 
 .order-history-total span {
-    color: #526b63;
+    color: #466c7c;
     font-size: 14px;
     font-weight: 600;
 }
 
 .order-history-total strong {
-    color: #008f68;
+    color: #0086ad;
     font-size: 20px;
 }
 
@@ -259,21 +259,21 @@
     justify-content: center;
     padding: 30px;
     background: #ffffff;
-    border: 1px solid #c9e0d7;
+    border: 1px solid #bde0eb;
     border-radius: 12px;
     text-align: center;
-    color: #0f766e;
+    color: #006d8f;
 }
 
 .order-history-empty h2 {
     margin: 17px 0 9px;
-    color: #064e3b;
+    color: #004b66;
     font-size: 21px;
 }
 
 .order-history-empty p {
     max-width: 380px;
-    color: #526b63;
+    color: #466c7c;
     font-size: 13px;
     line-height: 1.7;
 }
@@ -281,7 +281,7 @@
 .order-history-empty a {
     margin-top: 20px;
     padding: 11px 20px;
-    background: #064e3b;
+    background: #004b66;
     color: #ffffff;
     border-radius: 8px;
     text-decoration: none;
@@ -291,13 +291,13 @@
 }
 
 .order-history-empty a:hover {
-    background: #0f766e;
+    background: #006d8f;
 }
 
 .order-history-message {
     padding: 50px 20px;
     text-align: center;
-    color: #0f766e;
+    color: #006d8f;
     font-size: 14px;
     font-weight: 600;
 }

@@ -215,7 +215,7 @@ function OrderHistory() {
                                         display: "inline-flex",
                                         alignItems: "center",
                                         gap: "6px",
-                                        color: "#0f766e",
+                                        color: "#006d8f",
                                         fontSize: "13px",
                                         fontWeight: "600"
                                     }}

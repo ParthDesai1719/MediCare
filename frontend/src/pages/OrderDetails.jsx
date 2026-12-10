@@ -208,7 +208,7 @@ function OrderDetails() {
                 },
 
                 theme: {
-                    color: "#064e3b"
+                    color: "#004b66"
                 },
 
                 handler: async (paymentResponse) => {

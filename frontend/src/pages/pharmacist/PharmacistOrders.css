@@ -1,7 +1,7 @@
 
 .pharmacist-orders {
     width: 100%;
-    color: #173c32;
+    color: #0d3342;
 }
 
 .orders-page-heading {
@@ -18,13 +18,13 @@
 }
 
 .orders-page-heading p {
-    color: #71847c;
+    color: #648694;
     font-size: 14px;
     margin: 0;
 }
 
 .orders-refresh-btn {
-    background: #064e3b;
+    background: #004b66;
     color: white;
     border: none;
     padding: 11px 18px;
@@ -34,7 +34,7 @@
 }
 
 .orders-refresh-btn:hover {
-    background: #0f766e;
+    background: #006d8f;
 }
 
 .orders-refresh-btn:disabled {
@@ -51,14 +51,14 @@
 
 .orders-stat-card {
     background: white;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 11px;
     padding: 19px;
-    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 3px 12px rgba(0, 75, 102, 0.04);
 }
 
 .orders-stat-card span {
-    color: #71847c;
+    color: #648694;
     font-size: 12px;
     font-weight: 600;
 }
@@ -66,7 +66,7 @@
 .orders-stat-card h2 {
     font-size: 28px;
     margin: 12px 0 0;
-    color: #064e3b;
+    color: #004b66;
 }
 
 .processing-stat h2 {
@@ -92,7 +92,7 @@
     gap: 12px;
     padding: 17px;
     background: white;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 11px;
     margin-bottom: 22px;
 }
@@ -103,14 +103,14 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 8px;
     padding: 0 12px;
     height: 42px;
 }
 
 .orders-search span {
-    color: #71847c;
+    color: #648694;
     font-size: 22px;
 }
 
@@ -120,7 +120,7 @@
     width: 100%;
     min-width: 0;
     font-size: 13px;
-    color: #173c32;
+    color: #0d3342;
     background: transparent;
 }
 
@@ -128,10 +128,10 @@
     height: 42px;
     min-width: 165px;
     padding: 0 12px;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 8px;
     background: white;
-    color: #36584c;
+    color: #23576b;
     font-size: 13px;
     outline: none;
     cursor: pointer;
@@ -139,10 +139,10 @@
 
 .orders-table-card {
     background: white;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 12px;
     padding: 20px;
-    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 3px 12px rgba(0, 75, 102, 0.04);
 }
 
 .orders-table-heading {
@@ -155,7 +155,7 @@
 }
 
 .orders-table-heading p {
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 12px;
     margin: 0;
 }
@@ -174,7 +174,7 @@
 
 .pharmacist-orders-table th {
     background: #f6faf8;
-    color: #71847c;
+    color: #648694;
     font-size: 11px;
     font-weight: 700;
     padding: 14px;
@@ -182,9 +182,9 @@
 
 .pharmacist-orders-table td {
     padding: 15px 14px;
-    border-bottom: 1px solid #edf2ef;
+    border-bottom: 1px solid #edf7fa;
     font-size: 12px;
-    color: #36584c;
+    color: #23576b;
 }
 
 .pharmacist-orders-table tbody tr:hover {
@@ -198,12 +198,12 @@
 }
 
 .orders-customer strong {
-    color: #173c32;
+    color: #0d3342;
     font-size: 12px;
 }
 
 .orders-customer span {
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 11px;
 }
 
@@ -215,7 +215,7 @@
     font-weight: 700;
     text-transform: capitalize;
     background: #f1f5f3;
-    color: #52665d;
+    color: #466c7c;
 }
 
 .order-badge.paid,
@@ -275,7 +275,7 @@
 }
 
 .order-update-btn {
-    background: #064e3b;
+    background: #004b66;
     color: white;
 }
 
@@ -288,17 +288,17 @@
 .orders-empty {
     text-align: center;
     padding: 45px 15px;
-    color: #71847c;
+    color: #648694;
     font-size: 14px;
 }
 
 .orders-empty h3 {
-    color: #173c32;
+    color: #0d3342;
     margin: 0 0 8px;
 }
 
 .orders-empty p {
-    color: #91a29a;
+    color: #8ca8b4;
     margin: 0;
     font-size: 13px;
 }
@@ -328,7 +328,7 @@
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(15, 35, 28, 0.55);
+    background: rgba(8, 28, 38, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -351,12 +351,12 @@
     justify-content: space-between;
     align-items: center;
     padding-bottom: 18px;
-    border-bottom: 1px solid #edf2ef;
+    border-bottom: 1px solid #edf7fa;
 }
 
 .order-modal-header span {
     font-size: 10px;
-    color: #91a29a;
+    color: #8ca8b4;
     font-weight: 700;
     letter-spacing: 1px;
 }
@@ -364,7 +364,7 @@
 .order-modal-header h2 {
     margin: 6px 0 0;
     font-size: 22px;
-    color: #064e3b;
+    color: #004b66;
 }
 
 .order-modal-header button {
@@ -374,24 +374,24 @@
     height: 34px;
     border-radius: 50%;
     font-size: 24px;
-    color: #36584c;
+    color: #23576b;
     cursor: pointer;
 }
 
 .order-modal-section {
     padding: 17px 0;
-    border-bottom: 1px solid #edf2ef;
+    border-bottom: 1px solid #edf7fa;
 }
 
 .order-modal-section h3 {
     font-size: 14px;
     margin: 0 0 12px;
-    color: #064e3b;
+    color: #004b66;
 }
 
 .order-modal-section p {
     font-size: 12px;
-    color: #52665d;
+    color: #466c7c;
     line-height: 1.7;
     margin: 5px 0;
     overflow-wrap: anywhere;
@@ -418,12 +418,12 @@
 }
 
 .order-item strong {
-    color: #173c32;
+    color: #0d3342;
     font-size: 12px;
 }
 
 .order-item span {
-    color: #71847c;
+    color: #648694;
     font-size: 11px;
 }
 
@@ -432,12 +432,12 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    border-top: 1px solid #dce9e3;
+    border-top: 1px solid #cfe8f0;
     padding-top: 10px;
 }
 
 .batch-allocation strong {
-    color: #064e3b;
+    color: #004b66;
     font-size: 11px;
 }
 
@@ -447,12 +447,12 @@
     align-items: center;
     margin-top: 18px;
     padding-top: 13px;
-    border-top: 1px solid #dce9e3;
+    border-top: 1px solid #cfe8f0;
     font-size: 14px;
 }
 
 .order-total strong {
-    color: #064e3b;
+    color: #004b66;
     font-size: 18px;
 }
 
@@ -474,13 +474,13 @@
 }
 
 .order-modal-update-btn {
-    background: #064e3b;
+    background: #004b66;
     color: white;
 }
 
 .order-modal-close-btn {
     background: #f1f5f3;
-    color: #36584c;
+    color: #23576b;
 }
 
 @media (max-width: 1100px) {

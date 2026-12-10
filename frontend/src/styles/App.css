@@ -1,17 +1,17 @@
 
 
 :root {
-    --primary: #064e3b;
-    --primary-dark: #0f766e;
-    --primary-light: #008f68;
-    --turquoise: #0f766e;
+    --primary: #004b66;
+    --primary-dark: #006d8f;
+    --primary-light: #0086ad;
+    --turquoise: #006d8f;
     --orange: #f97316;
-    --dark: #173d35;
-    --text: #526b63;
-    --muted: #82958d;
+    --dark: #0d3342;
+    --text: #466c7c;
+    --muted: #7c9aa6;
     --white: #ffffff;
-    --page-bg: #eef5f2;
-    --border: #c9e0d7;
+    --page-bg: #edf7fa;
+    --border: #bde0eb;
 }
 
 * {
@@ -66,7 +66,7 @@ html {
 }
 
 .nav-links a:hover {
-    color: var(--primary);
+    color: var(--orange);
 }
 
 .nav-actions {
@@ -89,18 +89,19 @@ html {
     align-items: center;
     justify-content: center;
     padding: 11px 21px;
-    background: var(--primary);
+    background: var(--orange);
     color: var(--white);
-    border: 1px solid var(--primary);
+    border: 1px solid var(--orange);
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
-    transition: background 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .register-btn:hover {
-    background: var(--primary-dark);
+    background: #ea580c;
+    border-color: #ea580c;
 }
 
 .cart-btn {
@@ -156,7 +157,7 @@ html {
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    background: linear-gradient(120deg, #eef5f2 0%, #e1eee8 55%, #fcebdc 100%);
+    background: linear-gradient(120deg, #edf7fa 0%, #ddf0f6 55%, #fcebdc 100%);
 }
 
 .hero-content {
@@ -165,7 +166,7 @@ html {
 
 .hero-tag,
 .section-tag {
-    color: var(--primary);
+    color: var(--orange);
     font-size: 13px;
     font-weight: bold;
     text-transform: uppercase;
@@ -181,7 +182,7 @@ html {
 
 .hero h1 span {
     display: block;
-    color: var(--primary);
+    color: var(--orange);
 }
 
 .hero-content > p {
@@ -199,7 +200,7 @@ html {
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 11px;
-    box-shadow: 0 7px 25px rgba(6, 78, 59, 0.09);
+    box-shadow: 0 7px 25px rgba(0, 75, 102, 0.09);
 }
 
 .search-box > svg {
@@ -225,7 +226,7 @@ html {
     padding: 13px 23px;
     border: none;
     border-radius: 8px;
-    background: var(--primary);
+    background: var(--orange);
     color: var(--white);
     font-weight: 600;
     cursor: pointer;
@@ -233,7 +234,7 @@ html {
 }
 
 .search-box button:hover {
-    background: var(--primary-dark);
+    background: #ea580c;
 }
 
 .hero-features {
@@ -259,12 +260,12 @@ html {
     height: 350px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: linear-gradient(145deg, #064e3b, #0f766e);
+    background: linear-gradient(145deg, #004b66, #006d8f);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    box-shadow: 0 15px 35px rgba(6, 78, 59, 0.18);
+    box-shadow: 0 15px 35px rgba(0, 75, 102, 0.18);
 }
 
 .hero-icon {
@@ -286,7 +287,7 @@ html {
     gap: 12px;
     border: 1px solid var(--border);
     border-radius: 13px;
-    box-shadow: 0 8px 25px rgba(6, 78, 59, 0.10);
+    box-shadow: 0 8px 25px rgba(0, 75, 102, 0.10);
     color: var(--primary);
 }
 
@@ -357,13 +358,13 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #064e3b;
+    background: #004b66;
     color: var(--white);
     border-radius: 19px;
 }
 
 .category-card:nth-child(2) .category-icon {
-    background: #0f766e;
+    background: #006d8f;
     color: var(--white);
 }
 
@@ -373,7 +374,7 @@ html {
 }
 
 .category-card:nth-child(4) .category-icon {
-    background: #008f68;
+    background: #0086ad;
     color: var(--white);
 }
 

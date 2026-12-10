@@ -14,13 +14,13 @@
 
 .admin-inventory-heading h1 {
     margin: 0 0 7px;
-    color: #173c30;
+    color: #0d3342;
     font-size: 25px;
 }
 
 .admin-inventory-heading p {
     margin: 0;
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 13px;
 }
 
@@ -33,7 +33,7 @@
     padding: 11px 17px;
     border: none;
     border-radius: 8px;
-    background: #064e3b;
+    background: #004b66;
     color: white;
     font-size: 13px;
     font-weight: 600;
@@ -62,7 +62,7 @@
 }
 
 .admin-inventory-success {
-    color: #08764c;
+    color: #007ea7;
     background: #e9f8ef;
 }
 
@@ -83,7 +83,7 @@
     gap: 13px;
     padding: 20px;
     background: #ffffff;
-    border: 1px solid #e5eee9;
+    border: 1px solid #e3f2f7;
     border-radius: 12px;
 }
 
@@ -99,7 +99,7 @@
 
 .inventory-stat-icon.stock {
     background: #e7f4ee;
-    color: #08764c;
+    color: #007ea7;
 }
 
 .inventory-stat-icon.batches {
@@ -124,13 +124,13 @@
 }
 
 .admin-inventory-stat-card span {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 12px;
 }
 
 .admin-inventory-stat-card strong {
     margin: 5px 0;
-    color: #173c30;
+    color: #0d3342;
     font-size: 24px;
 }
 
@@ -144,7 +144,7 @@
 .admin-inventory-form-card {
     padding: 22px;
     background: #ffffff;
-    border: 1px solid #e5eee9;
+    border: 1px solid #e3f2f7;
     border-radius: 12px;
 }
 
@@ -164,7 +164,7 @@
     align-items: center;
     gap: 9px;
     margin: 0 0 6px;
-    color: #173c30;
+    color: #0d3342;
     font-size: 17px;
 }
 
@@ -176,7 +176,7 @@
 .admin-inventory-table-heading p,
 .admin-inventory-form-heading p {
     margin: 0;
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 12px;
 }
 
@@ -192,7 +192,7 @@
     justify-content: space-between;
     gap: 15px;
     padding: 13px 0;
-    border-bottom: 1px solid #edf2ef;
+    border-bottom: 1px solid #edf7fa;
 }
 
 .admin-expiry-item:last-child {
@@ -207,12 +207,12 @@
 }
 
 .admin-expiry-item strong {
-    color: #294b3e;
+    color: #1a495c;
     font-size: 13px;
 }
 
 .admin-expiry-item span {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 11px;
 }
 
@@ -249,7 +249,7 @@
     border: none;
     border-radius: 7px;
     background: #f0f5f2;
-    color: #476356;
+    color: #336275;
     cursor: pointer;
 }
 
@@ -276,22 +276,22 @@
     width: 100%;
     min-height: 43px;
     padding: 10px 12px;
-    border: 1px solid #dce8e1;
+    border: 1px solid #cfe8f0;
     border-radius: 7px;
     outline: none;
     background: #ffffff;
-    color: #294b3e;
+    color: #1a495c;
     font-size: 13px;
 }
 
 .admin-inventory-field input:focus,
 .admin-inventory-field select:focus {
-    border-color: #08764c;
+    border-color: #007ea7;
 }
 
 .admin-inventory-field input:disabled {
     background: #f4f7f5;
-    color: #82958d;
+    color: #7c9aa6;
 }
 
 .admin-inventory-form-actions {
@@ -303,10 +303,10 @@
 
 .admin-inventory-cancel-btn {
     padding: 10px 17px;
-    border: 1px solid #dce8e1;
+    border: 1px solid #cfe8f0;
     border-radius: 7px;
     background: white;
-    color: #52665d;
+    color: #466c7c;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -321,10 +321,10 @@
     align-items: center;
     gap: 7px;
     padding: 9px 13px;
-    border: 1px solid #dce8e1;
+    border: 1px solid #cfe8f0;
     border-radius: 7px;
     background: white;
-    color: #476356;
+    color: #336275;
     font-size: 12px;
     cursor: pointer;
 }
@@ -341,9 +341,9 @@
     align-items: center;
     gap: 9px;
     padding: 0 12px;
-    border: 1px solid #dce8e1;
+    border: 1px solid #cfe8f0;
     border-radius: 8px;
-    color: #82958d;
+    color: #7c9aa6;
 }
 
 .admin-inventory-search input {
@@ -351,17 +351,17 @@
     height: 40px;
     border: none;
     outline: none;
-    color: #294b3e;
+    color: #1a495c;
     font-size: 12px;
 }
 
 .admin-inventory-filter {
     min-width: 160px;
     padding: 0 10px;
-    border: 1px solid #dce8e1;
+    border: 1px solid #cfe8f0;
     border-radius: 8px;
     background: white;
-    color: #476356;
+    color: #336275;
     font-size: 12px;
 }
 
@@ -379,7 +379,7 @@
 .admin-inventory-table th {
     padding: 13px 12px;
     background: #f5f9f6;
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
@@ -387,8 +387,8 @@
 
 .admin-inventory-table td {
     padding: 15px 12px;
-    border-bottom: 1px solid #edf2ef;
-    color: #52665d;
+    border-bottom: 1px solid #edf7fa;
+    color: #466c7c;
     font-size: 12px;
     white-space: nowrap;
 }
@@ -402,7 +402,7 @@
 
 .inventory-quantity {
     font-weight: 700;
-    color: #173c30;
+    color: #0d3342;
 }
 
 .inventory-status {
@@ -415,7 +415,7 @@
 
 .inventory-status.good {
     background: #e9f8ef;
-    color: #08764c;
+    color: #007ea7;
 }
 
 .inventory-status.expiring {
@@ -458,7 +458,7 @@
 .admin-inventory-empty {
     padding: 30px !important;
     text-align: center;
-    color: #82958d !important;
+    color: #7c9aa6 !important;
 }
 
 @media (max-width: 1000px) {

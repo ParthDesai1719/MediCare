@@ -1,7 +1,7 @@
 
 .pharmacist-dashboard {
     width: 100%;
-    color: #173c32;
+    color: #0d3342;
 }
 
 .dashboard-heading {
@@ -20,13 +20,13 @@
 
 .dashboard-heading p,
 .recent-orders-heading p {
-    color: #71847c;
+    color: #648694;
     font-size: 14px;
     margin: 0;
 }
 
 .dashboard-refresh-btn {
-    background: #064e3b;
+    background: #004b66;
     color: white;
     border: none;
     padding: 11px 18px;
@@ -37,7 +37,7 @@
 }
 
 .dashboard-refresh-btn:hover {
-    background: #0f766e;
+    background: #006d8f;
 }
 
 .dashboard-refresh-btn:disabled {
@@ -54,10 +54,10 @@
 
 .dashboard-stat-card {
     background: #ffffff;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 12px;
     padding: 22px;
-    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 3px 12px rgba(0, 75, 102, 0.04);
 }
 
 .stat-card-top {
@@ -65,7 +65,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    color: #71847c;
+    color: #648694;
     font-size: 13px;
     font-weight: 600;
 }
@@ -104,21 +104,21 @@
     margin: 18px 0 5px;
     font-size: 30px;
     font-weight: 700;
-    color: #064e3b;
+    color: #004b66;
 }
 
 .dashboard-stat-card p {
     margin: 0;
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 12px;
 }
 
 .recent-orders-section {
     background: #ffffff;
-    border: 1px solid #dce9e3;
+    border: 1px solid #cfe8f0;
     border-radius: 12px;
     padding: 22px;
-    box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
+    box-shadow: 0 3px 12px rgba(0, 75, 102, 0.04);
 }
 
 .recent-orders-heading {
@@ -132,12 +132,12 @@
 .recent-orders-heading h2 {
     font-size: 19px;
     margin: 0 0 6px;
-    color: #173c32;
+    color: #0d3342;
 }
 
 .recent-orders-count {
-    background: #eef5f2;
-    color: #064e3b;
+    background: #edf7fa;
+    color: #004b66;
     padding: 7px 12px;
     border-radius: 20px;
     font-size: 12px;
@@ -158,7 +158,7 @@
 
 .recent-orders-table th {
     background: #f6faf8;
-    color: #71847c;
+    color: #648694;
     font-size: 12px;
     font-weight: 600;
     padding: 14px;
@@ -166,9 +166,9 @@
 
 .recent-orders-table td {
     padding: 16px 14px;
-    border-bottom: 1px solid #edf2ef;
+    border-bottom: 1px solid #edf7fa;
     font-size: 13px;
-    color: #36584c;
+    color: #23576b;
 }
 
 .recent-orders-table tbody tr:hover {
@@ -182,12 +182,12 @@
 }
 
 .customer-info strong {
-    color: #173c32;
+    color: #0d3342;
     font-size: 13px;
 }
 
 .customer-info span {
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 11px;
 }
 
@@ -199,7 +199,7 @@
     font-weight: 600;
     text-transform: capitalize;
     background: #f1f5f3;
-    color: #52665d;
+    color: #466c7c;
 }
 
 .order-status.paid,
@@ -232,7 +232,7 @@
 .dashboard-empty {
     padding: 35px 15px;
     text-align: center;
-    color: #91a29a;
+    color: #8ca8b4;
     font-size: 14px;
 }
 

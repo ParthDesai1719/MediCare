@@ -2,8 +2,8 @@
 .admin-layout {
     display: flex;
     min-height: 100vh;
-    background: #eef5f2;
-    color: #173d35;
+    background: #edf7fa;
+    color: #0d3342;
 }
 
 .admin-sidebar {
@@ -12,7 +12,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #064e3b;
+    background: #004b66;
     color: #ffffff;
     padding: 25px 17px;
 }
@@ -65,7 +65,7 @@
 
 .admin-nav-link.active {
     background: #ffffff;
-    color: #064e3b;
+    color: #004b66;
     font-weight: 700;
 }
 
@@ -114,17 +114,17 @@
     justify-content: space-between;
     gap: 20px;
     background: #ffffff;
-    border-bottom: 1px solid #c9e0d7;
+    border-bottom: 1px solid #bde0eb;
 }
 
 .admin-topbar-heading h2 {
-    color: #173d35;
+    color: #0d3342;
     font-size: 19px;
     margin-bottom: 5px;
 }
 
 .admin-topbar-heading p {
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 12px;
 }
 
@@ -140,10 +140,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #c9e0d7;
+    border: 1px solid #bde0eb;
     border-radius: 9px;
     background: #ffffff;
-    color: #526b63;
+    color: #466c7c;
     cursor: pointer;
 }
 
@@ -160,8 +160,8 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #e1eee8;
-    color: #064e3b;
+    background: #ddf0f6;
+    color: #004b66;
 }
 
 .admin-user strong,
@@ -171,12 +171,12 @@
 
 .admin-user strong {
     font-size: 13px;
-    color: #173d35;
+    color: #0d3342;
 }
 
 .admin-user span {
     margin-top: 3px;
-    color: #82958d;
+    color: #7c9aa6;
     font-size: 11px;
 }
 
