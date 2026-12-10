@@ -1,14 +1,11 @@
 
 import React, { createContext, useContext, useState } from "react";
 
-// Create cart context
 const CartContext = createContext();
 
-// Cart provider component
 export function CartProvider({ children }) {
     const [cartItems, setCartItems] = useState([]);
 
-    // Add medicine to cart
     const addToCart = (medicine) => {
         setCartItems((previousItems) => {
             const existingItem = previousItems.find(
@@ -41,7 +38,6 @@ export function CartProvider({ children }) {
         });
     };
 
-    // Increase medicine quantity
     const increaseQuantity = (medicineId) => {
         setCartItems((previousItems) =>
             previousItems.map((item) => {
@@ -61,7 +57,6 @@ export function CartProvider({ children }) {
         );
     };
 
-    // Decrease medicine quantity
     const decreaseQuantity = (medicineId) => {
         setCartItems((previousItems) =>
             previousItems
@@ -74,25 +69,21 @@ export function CartProvider({ children }) {
         );
     };
 
-    // Remove one medicine from cart
     const removeFromCart = (medicineId) => {
         setCartItems((previousItems) =>
             previousItems.filter((item) => item._id !== medicineId)
         );
     };
 
-    // Remove all medicines from cart
     const clearCart = () => {
         setCartItems([]);
     };
 
-    // Calculate total quantity
     const cartCount = cartItems.reduce(
         (total, item) => total + item.quantity,
         0
     );
 
-    // Calculate cart subtotal
     const cartTotal = cartItems.reduce(
         (total, item) => total + item.price * item.quantity,
         0
@@ -116,7 +107,6 @@ export function CartProvider({ children }) {
     );
 }
 
-// Custom hook to access cart
 export function useCart() {
     return useContext(CartContext);
 }

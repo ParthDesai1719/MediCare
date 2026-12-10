@@ -5,19 +5,16 @@ const dotenv = require("dotenv");
 const User = require("./models/User");
 const path = require("path");
 
-// Load environment variables from .env
 dotenv.config({
     path: path.join(__dirname, ".env")
 });
 
 const createAdmin = async () => {
     try {
-        // Connect to MongoDB using the correct variable
         await mongoose.connect(process.env.MONGO_URI);
 
         console.log("Connected to MongoDB");
 
-        // Check whether an admin already exists
         const existingAdmin = await User.findOne({
             role: "admin"
         });
@@ -27,7 +24,6 @@ const createAdmin = async () => {
             return;
         }
 
-        // Get admin password from environment variables
         const password = process.env.ADMIN_PASSWORD;
 
         if (!password || password.length < 8) {
@@ -36,10 +32,8 @@ const createAdmin = async () => {
             );
         }
 
-        // Hash the password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create admin account
         const admin = new User({
             name: "MediCare Admin",
             email: "admin@medicare.com",
@@ -61,5 +55,4 @@ const createAdmin = async () => {
     }
 };
 
-// Run admin creation
 createAdmin();

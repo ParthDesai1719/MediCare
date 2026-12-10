@@ -35,7 +35,6 @@ function AdminMedicines() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    // Fetch all medicines
     const fetchMedicines = async () => {
         try {
             setLoading(true);
@@ -58,7 +57,6 @@ function AdminMedicines() {
         fetchMedicines();
     }, []);
 
-    // Handle normal form inputs
     const handleChange = (e) => {
         const { name, value, type, checked } = e.target;
 
@@ -68,7 +66,6 @@ function AdminMedicines() {
         }));
     };
 
-    // Handle medicine image selection
     const handleImageChange = (e) => {
         const file = e.target.files?.[0];
 
@@ -106,7 +103,6 @@ function AdminMedicines() {
         reader.readAsDataURL(file);
     };
 
-    // Open add medicine form
     const openAddForm = () => {
         setEditingId(null);
         setForm(initialForm);
@@ -115,7 +111,6 @@ function AdminMedicines() {
         setShowForm(true);
     };
 
-    // Open edit medicine form
     const openEditForm = (medicine) => {
         setEditingId(medicine._id);
 
@@ -133,7 +128,6 @@ function AdminMedicines() {
         setShowForm(true);
     };
 
-    // Close form
     const closeForm = () => {
         setShowForm(false);
         setEditingId(null);
@@ -141,7 +135,6 @@ function AdminMedicines() {
         setError("");
     };
 
-    // Remove selected image
     const removeImage = () => {
         setForm((prev) => ({
             ...prev,
@@ -149,7 +142,6 @@ function AdminMedicines() {
         }));
     };
 
-    // Submit medicine form
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -212,14 +204,12 @@ function AdminMedicines() {
         }
     };
 
-    // Search medicines
     const filteredMedicines = medicines.filter((medicine) =>
         `${medicine.name} ${medicine.category}`
             .toLowerCase()
             .includes(search.toLowerCase())
     );
 
-    // Calculate total stock
     const getTotalStock = (medicine) =>
         (medicine.batches || []).reduce(
             (total, batch) =>
@@ -230,7 +220,6 @@ function AdminMedicines() {
     return (
         <div className="admin-medicines">
 
-            {/* Page Heading */}
             <div className="admin-medicines-heading">
                 <div>
                     <h1>Medicine Management</h1>
@@ -249,21 +238,18 @@ function AdminMedicines() {
                 </button>
             </div>
 
-            {/* Success Message */}
             {success && (
                 <div className="admin-medicine-success">
                     {success}
                 </div>
             )}
 
-            {/* General Error */}
             {error && !showForm && (
                 <div className="admin-medicine-error">
                     {error}
                 </div>
             )}
 
-            {/* Add / Edit Form */}
             {showForm && (
                 <div className="admin-medicine-form-card">
 
@@ -299,7 +285,6 @@ function AdminMedicines() {
 
                         <div className="admin-medicine-form-grid">
 
-                            {/* Medicine Name */}
                             <div className="admin-medicine-field">
                                 <label>Medicine Name *</label>
 
@@ -312,7 +297,6 @@ function AdminMedicines() {
                                 />
                             </div>
 
-                            {/* Category */}
                             <div className="admin-medicine-field">
                                 <label>Category *</label>
 
@@ -325,7 +309,6 @@ function AdminMedicines() {
                                 />
                             </div>
 
-                            {/* Price */}
                             <div className="admin-medicine-field">
                                 <label>Price (₹) *</label>
 
@@ -341,7 +324,6 @@ function AdminMedicines() {
                                 />
                             </div>
 
-                            {/* Medicine Image Picker */}
                             <div className="admin-medicine-field">
                                 <label>Medicine Image</label>
 
@@ -396,7 +378,6 @@ function AdminMedicines() {
                                 </div>
                             </div>
 
-                            {/* Description */}
                             <div className="admin-medicine-field full">
                                 <label>Description *</label>
 
@@ -410,7 +391,6 @@ function AdminMedicines() {
                                 />
                             </div>
 
-                            {/* Prescription Required */}
                             <div className="admin-medicine-checkbox">
                                 <input
                                     type="checkbox"
@@ -427,7 +407,6 @@ function AdminMedicines() {
 
                         </div>
 
-                        {/* Form Actions */}
                         <div className="admin-medicine-form-actions">
 
                             <button
@@ -456,7 +435,6 @@ function AdminMedicines() {
                 </div>
             )}
 
-            {/* Medicine Summary */}
             <div className="admin-medicines-summary">
 
                 <div className="admin-medicines-summary-icon">
@@ -470,7 +448,6 @@ function AdminMedicines() {
 
             </div>
 
-            {/* Search and Refresh */}
             <div className="admin-medicines-toolbar">
 
                 <div className="admin-medicines-search">
@@ -495,7 +472,6 @@ function AdminMedicines() {
 
             </div>
 
-            {/* Medicine Table */}
             <div className="admin-medicines-table-wrapper">
 
                 <table className="admin-medicines-table">

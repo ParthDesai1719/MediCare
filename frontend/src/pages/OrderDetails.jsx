@@ -20,7 +20,6 @@ import {
 import API from "../services/api";
 import "../styles/OrderDetails.css";
 
-// Load Razorpay Checkout script
 const loadRazorpayScript = () => {
     return new Promise((resolve) => {
         if (window.Razorpay) {
@@ -47,7 +46,6 @@ function OrderDetails() {
     const [paymentError, setPaymentError] = useState("");
     const [paymentLoading, setPaymentLoading] = useState(false);
 
-    // Fetch individual order
     const fetchOrder = async () => {
         try {
             const response = await API.get(`/orders/my-orders/${id}`);
@@ -64,12 +62,10 @@ function OrderDetails() {
         }
     };
 
-    // Initial order fetch
     useEffect(() => {
         fetchOrder();
     }, [id]);
 
-    // Automatically refresh while prescription verification is pending
     useEffect(() => {
         const needsPolling =
             order?.prescription?.status === "pending" ||
@@ -103,7 +99,6 @@ function OrderDetails() {
         };
     }, [id, order?.prescription?.status, order?.orderStatus]);
 
-    // Record failed or cancelled payment
     const recordFailedPayment = async (
         orderId,
         razorpayOrderId,
@@ -127,7 +122,6 @@ function OrderDetails() {
         }
     };
 
-    // Start or retry payment for the existing MediCare order
     const handlePayment = async () => {
         if (!order?._id || paymentLoading) return;
 
@@ -157,7 +151,6 @@ function OrderDetails() {
                 );
             }
 
-            // Load Razorpay Checkout
             const scriptLoaded = await loadRazorpayScript();
 
             if (!scriptLoaded) {
@@ -166,7 +159,6 @@ function OrderDetails() {
                 );
             }
 
-            // Create Razorpay order for the existing MediCare order
             const response = await API.post("/payments/create-order", {
                 orderId: order._id
             });
@@ -219,7 +211,6 @@ function OrderDetails() {
                     color: "#064e3b"
                 },
 
-                // Verify payment on the backend
                 handler: async (paymentResponse) => {
                     paymentResponseReceived = true;
                     setPaymentLoading(true);
@@ -257,7 +248,6 @@ function OrderDetails() {
                             "Payment was submitted but could not be verified. Please contact support before attempting another payment."
                         );
 
-                        // Refresh order in case payment was already captured
                         await fetchOrder();
                     } finally {
                         setPaymentLoading(false);
@@ -283,7 +273,6 @@ function OrderDetails() {
 
             const razorpay = new window.Razorpay(options);
 
-            // Handle payment failures
             razorpay.on("payment.failed", async (paymentResponse) => {
                 await recordFailureOnce(
                     paymentResponse.error?.description ||
@@ -313,7 +302,6 @@ function OrderDetails() {
         }
     };
 
-    // Format date
     const formatDate = (date) => {
         if (!date) return "Not available";
 
@@ -324,7 +312,6 @@ function OrderDetails() {
         });
     };
 
-    // Format status
     const formatStatus = (status) => {
         return status
             ? status.replace(/_/g, " ")
@@ -332,7 +319,6 @@ function OrderDetails() {
             : "Not available";
     };
 
-    // Order progress
     const orderSteps = [
         { status: "processing", label: "Processing", icon: Package },
         { status: "shipped", label: "Shipped", icon: Truck },
@@ -376,7 +362,6 @@ function OrderDetails() {
     return (
         <div className="order-details-page">
 
-            {/* Navigation */}
             <nav className="order-details-navbar">
                 <Link to="/" className="order-details-logo">
                     <HeartPulse size={27} />
@@ -389,14 +374,12 @@ function OrderDetails() {
                 </Link>
             </nav>
 
-            {/* Loading */}
             {loading && (
                 <div className="order-details-message">
                     Loading order details...
                 </div>
             )}
 
-            {/* Error */}
             {!loading && error && (
                 <div className="order-details-error">
                     <XCircle size={22} />
@@ -406,11 +389,9 @@ function OrderDetails() {
                 </div>
             )}
 
-            {/* Order Details */}
             {!loading && !error && order && (
                 <main className="order-details-content">
 
-                    {/* Page Heading */}
                     <section className="order-details-heading">
                         <span>ORDER INFORMATION</span>
                         <h1>Order Details</h1>
@@ -419,7 +400,6 @@ function OrderDetails() {
                         </p>
                     </section>
 
-                    {/* Order Summary */}
                     <section className="order-details-card">
                         <div className="order-details-summary">
                             <div>
@@ -446,7 +426,6 @@ function OrderDetails() {
                         </div>
                     </section>
 
-                    {/* Order Progress */}
                     {!isCancelled &&
                         !isPendingVerification &&
                         order.orderStatus !== "pending_payment" && (
@@ -478,7 +457,6 @@ function OrderDetails() {
                             </section>
                         )}
 
-                    {/* Prescription Pending */}
                     {isPendingVerification && (
                         <section className="order-details-notice">
                             <Clock size={21} />
@@ -487,7 +465,6 @@ function OrderDetails() {
                         </section>
                     )}
 
-                    {/* Prescription Rejected */}
                     {isPrescriptionRejected && (
                         <section className="order-details-cancelled">
                             <XCircle size={21} />
@@ -496,7 +473,6 @@ function OrderDetails() {
                         </section>
                     )}
 
-                    {/* Cancelled */}
                     {isCancelled && (
                         <section className="order-details-cancelled">
                             <XCircle size={21} />
@@ -504,7 +480,6 @@ function OrderDetails() {
                         </section>
                     )}
 
-                    {/* Ordered Medicines */}
                     <section className="order-details-card">
                         <h2>
                             <Package size={20} />
@@ -550,7 +525,6 @@ function OrderDetails() {
                         </div>
                     </section>
 
-                    {/* Delivery Address */}
                     <section className="order-details-card">
                         <h2>
                             <MapPin size={20} />
@@ -576,7 +550,6 @@ function OrderDetails() {
                         )}
                     </section>
 
-                    {/* Payment Information */}
                     <section className="order-details-card">
                         <h2>
                             <CreditCard size={20} />
@@ -597,7 +570,6 @@ function OrderDetails() {
                             </strong>
                         </div>
 
-                        {/* Payment Success */}
                         {isPaymentSuccessful && (
                             <div className="order-details-payment-success">
                                 <CheckCircle size={19} />
@@ -605,7 +577,6 @@ function OrderDetails() {
                             </div>
                         )}
 
-                        {/* Payment Error */}
                         {paymentError && (
                             <div className="order-details-payment-error">
                                 <AlertCircle size={19} />
@@ -613,7 +584,6 @@ function OrderDetails() {
                             </div>
                         )}
 
-                        {/* Pay / Retry Payment */}
                         {canPay && (
                             <div className="order-details-payment-action">
                                 <p>
@@ -643,7 +613,6 @@ function OrderDetails() {
                         )}
                     </section>
 
-                    {/* Prescription Information */}
                     <section className="order-details-card">
                         <h2>
                             <FileText size={20} />
@@ -667,7 +636,6 @@ function OrderDetails() {
                         )}
                     </section>
 
-                    {/* Back Button */}
                     <Link
                         to="/my-orders"
                         className="order-details-back-btn"

@@ -1,7 +1,4 @@
 
-/* ========================================
-   1. MEDICINES PAGE
-======================================== */
 
 .medicines-page {
     position: relative;
@@ -11,10 +8,6 @@
     background: #eef5f2;
     box-sizing: border-box;
 }
-
-/* ========================================
-   2. PAGE HEADER
-======================================== */
 
 .medicines-header {
     max-width: 1100px;
@@ -45,10 +38,6 @@
     font-size: 15px;
     line-height: 1.6;
 }
-
-/* ========================================
-   3. SEARCH BAR
-======================================== */
 
 .medicine-search {
     display: flex;
@@ -87,10 +76,6 @@
     color: #82958d;
 }
 
-/* ========================================
-   4. MEDICINE RESULTS HEADING
-======================================== */
-
 .medicine-results {
     display: flex;
     align-items: center;
@@ -118,10 +103,6 @@
     font-size: 13px;
 }
 
-/* ========================================
-   5. MEDICINE GRID
-======================================== */
-
 .medicine-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -129,10 +110,6 @@
     max-width: 1500px;
     margin: 0 auto;
 }
-
-/* ========================================
-   6. MEDICINE CARD
-======================================== */
 
 .medicine-card {
     display: flex;
@@ -151,10 +128,6 @@
     box-shadow: 0 12px 28px rgba(6, 78, 59, 0.10);
 }
 
-/* ========================================
-   7. MEDICINE IMAGE AREA
-======================================== */
-
 .medicine-image {
     height: 175px;
     display: flex;
@@ -171,10 +144,6 @@
     background: rgba(255, 255, 255, 0.85);
     border-radius: 20px;
 }
-
-/* ========================================
-   8. MEDICINE DETAILS
-======================================== */
 
 .medicine-details {
     display: flex;
@@ -223,10 +192,6 @@
     min-height: 42px;
 }
 
-/* ========================================
-   9. PRICE AND STOCK
-======================================== */
-
 .medicine-price {
     color: #008f68;
     font-size: 23px;
@@ -239,10 +204,6 @@
     font-size: 12px;
     margin: 8px 0 17px;
 }
-
-/* ========================================
-   10. ADD TO CART BUTTON
-======================================== */
 
 .medicine-cart-btn {
     width: 100%;
@@ -272,10 +233,6 @@
     cursor: not-allowed;
 }
 
-/* ========================================
-   11. LOADING AND ERROR MESSAGES
-======================================== */
-
 .medicine-message {
     text-align: center;
     color: #526b63;
@@ -293,10 +250,6 @@
     border-radius: 8px;
 }
 
-/* ========================================
-   12. NO MEDICINES FOUND
-======================================== */
-
 .no-medicines {
     text-align: center;
     padding: 75px 20px;
@@ -313,10 +266,6 @@
     margin: 10px 0;
     font-size: 20px;
 }
-
-/* ========================================
-   13. VIEW CART BUTTON
-======================================== */
 
 .medicines-view-cart {
     display: inline-flex;
@@ -338,10 +287,6 @@
 .medicines-view-cart:hover {
     background: #0f766e;
 }
-
-/* ========================================
-   14. BACK TO HOME NAVIGATION
-======================================== */
 
 .medicines-back {
     position: absolute;
@@ -371,10 +316,6 @@
     color: #0f766e;
 }
 
-/* ========================================
-   15. RESPONSIVE TABLET LAYOUT
-======================================== */
-
 @media (max-width: 1100px) {
     .medicine-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -392,10 +333,6 @@
         padding: 40px 25px;
     }
 }
-
-/* ========================================
-   16. RESPONSIVE MOBILE LAYOUT
-======================================== */
 
 @media (max-width: 520px) {
     .medicines-page {

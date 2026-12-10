@@ -1,7 +1,6 @@
 
 const mongoose = require("mongoose");
 
-// Track which batches supplied an order item
 const batchAllocationSchema = new mongoose.Schema({
     batchId: {
         type: mongoose.Schema.Types.ObjectId,
@@ -20,7 +19,6 @@ const batchAllocationSchema = new mongoose.Schema({
     }
 });
 
-// Define individual order item schema
 const orderItemSchema = new mongoose.Schema({
     medicine: {
         type: mongoose.Schema.Types.ObjectId,
@@ -40,14 +38,12 @@ const orderItemSchema = new mongoose.Schema({
         min: 0
     },
 
-    // Record the exact batches used for this item
     batchAllocations: {
         type: [batchAllocationSchema],
         default: []
     }
 });
 
-// Define prescription schema
 const prescriptionSchema = new mongoose.Schema(
     {
         file: {
@@ -82,7 +78,6 @@ const prescriptionSchema = new mongoose.Schema(
     }
 );
 
-// Define delivery address snapshot schema
 const deliveryAddressSchema = new mongoose.Schema(
     {
         phone: {
@@ -115,7 +110,6 @@ const deliveryAddressSchema = new mongoose.Schema(
     }
 );
 
-// Define main Order Schema
 const orderSchema = new mongoose.Schema(
     {
         customer: {
@@ -129,7 +123,6 @@ const orderSchema = new mongoose.Schema(
             required: true
         },
 
-        // Delivery address saved with this particular order
         deliveryAddress: {
             type: deliveryAddressSchema,
             required: true
@@ -146,7 +139,6 @@ const orderSchema = new mongoose.Schema(
             min: 0
         },
 
-        // Order lifecycle
         orderStatus: {
             type: String,
             enum: [
@@ -160,14 +152,12 @@ const orderSchema = new mongoose.Schema(
             default: "pending_payment"
         },
 
-        // Payment lifecycle
         paymentStatus: {
             type: String,
             enum: ["pending", "paid", "failed", "refunded"],
             default: "pending"
         },
 
-        // Razorpay transaction information
         razorpayOrderId: {
             type: String,
             default: ""
@@ -199,13 +189,11 @@ const orderSchema = new mongoose.Schema(
             default: null
         },
 
-        // Inventory tracking
         stockDeducted: {
             type: Boolean,
             default: false
         },
 
-        // Stock reservation tracking
         stockReservedAt: {
             type: Date,
             default: null
@@ -221,14 +209,12 @@ const orderSchema = new mongoose.Schema(
     }
 );
 
-// Index for finding expired unpaid stock reservations
 orderSchema.index({
     stockReservationExpiresAt: 1,
     orderStatus: 1,
     paymentStatus: 1
 });
 
-// Create and export Order Model
 const Order = mongoose.model("Order", orderSchema);
 
 module.exports = Order;

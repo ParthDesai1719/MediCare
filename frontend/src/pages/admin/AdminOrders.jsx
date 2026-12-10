@@ -34,7 +34,6 @@ function AdminOrders() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    // Fetch all orders
     const fetchOrders = async () => {
         try {
             setLoading(true);
@@ -59,7 +58,6 @@ function AdminOrders() {
         fetchOrders();
     }, []);
 
-    // Format date
     const formatDate = (date) => {
         if (!date) return "—";
 
@@ -72,12 +70,10 @@ function AdminOrders() {
         });
     };
 
-    // Format currency
     const formatPrice = (price) => {
         return `₹${Number(price || 0).toFixed(2)}`;
     };
 
-    // Get order status styling
     const getOrderStatus = (status) => {
         const statuses = {
             pending_payment: {
@@ -112,7 +108,6 @@ function AdminOrders() {
         };
     };
 
-    // Get payment status styling
     const getPaymentStatus = (status) => {
         const statuses = {
             paid: {
@@ -139,7 +134,6 @@ function AdminOrders() {
         };
     };
 
-    // Update order status
     const handleStatusUpdate = async (order, orderStatus) => {
         const actionLabels = {
             shipped: "mark this order as shipped",
@@ -167,7 +161,6 @@ function AdminOrders() {
 
             await fetchOrders();
 
-            // Refresh the selected order details
             setSelectedOrder((current) =>
                 current?._id === order._id
                     ? { ...current, orderStatus }
@@ -186,7 +179,6 @@ function AdminOrders() {
         }
     };
 
-    // Filter orders
     const filteredOrders = useMemo(() => {
         return orders.filter((order) => {
             const customerName =
@@ -211,7 +203,6 @@ function AdminOrders() {
         });
     }, [orders, search, filter]);
 
-    // Dashboard statistics
     const totalOrders = orders.length;
 
     const pendingOrders = orders.filter((order) =>
@@ -228,7 +219,6 @@ function AdminOrders() {
         (order) => order.orderStatus === "delivered"
     ).length;
 
-    // Open order details
     const openOrderDetails = (order) => {
         setSelectedOrder(order);
     };
@@ -240,7 +230,6 @@ function AdminOrders() {
     return (
         <div className="admin-orders">
 
-            {/* Page Heading */}
             <div className="admin-orders-heading">
                 <div>
                     <h1>Order Management</h1>
@@ -260,7 +249,6 @@ function AdminOrders() {
                 </button>
             </div>
 
-            {/* Notifications */}
             {success && (
                 <div className="admin-orders-success">
                     <CheckCircle size={17} />
@@ -275,7 +263,6 @@ function AdminOrders() {
                 </div>
             )}
 
-            {/* Statistics */}
             <div className="admin-orders-stats">
 
                 <div className="admin-orders-stat-card">
@@ -320,7 +307,6 @@ function AdminOrders() {
 
             </div>
 
-            {/* Orders Table Card */}
             <div className="admin-orders-table-card">
 
                 <div className="admin-orders-table-heading">
@@ -332,7 +318,6 @@ function AdminOrders() {
                     </div>
                 </div>
 
-                {/* Search and Filter */}
                 <div className="admin-orders-toolbar">
 
                     <div className="admin-orders-search">
@@ -362,7 +347,6 @@ function AdminOrders() {
 
                 </div>
 
-                {/* Orders Table */}
                 <div className="admin-orders-table-wrapper">
 
                     <table className="admin-orders-table">
@@ -478,7 +462,6 @@ function AdminOrders() {
 
             </div>
 
-            {/* Order Details Modal */}
             {selectedOrder && (
                 <div
                     className="admin-order-modal-overlay"
@@ -507,7 +490,6 @@ function AdminOrders() {
                             </button>
                         </div>
 
-                        {/* Status Overview */}
                         <div className="admin-order-modal-statuses">
 
                             <div>
@@ -542,7 +524,6 @@ function AdminOrders() {
 
                         </div>
 
-                        {/* Customer Information */}
                         <div className="admin-order-detail-section">
 
                             <h3>
@@ -582,7 +563,6 @@ function AdminOrders() {
 
                         </div>
 
-                        {/* Delivery Address */}
                         <div className="admin-order-detail-section">
 
                             <h3>
@@ -623,7 +603,6 @@ function AdminOrders() {
 
                         </div>
 
-                        {/* Ordered Medicines */}
                         <div className="admin-order-detail-section">
 
                             <h3>
@@ -661,7 +640,6 @@ function AdminOrders() {
 
                         </div>
 
-                        {/* Prescription */}
                         {selectedOrder.prescription && (
                             <div className="admin-order-detail-section">
 
@@ -691,7 +669,6 @@ function AdminOrders() {
                             </div>
                         )}
 
-                        {/* Payment and Total */}
                         <div className="admin-order-total-section">
                             <div>
                                 <span>Payment Method</span>
@@ -708,7 +685,6 @@ function AdminOrders() {
                             </div>
                         </div>
 
-                        {/* Status Actions */}
                         <div className="admin-order-modal-actions">
 
                             {selectedOrder.orderStatus === "processing" &&

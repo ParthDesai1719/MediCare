@@ -1,7 +1,6 @@
 
 const Medicine = require("../models/Medicine");
 
-// Add a new medicine
 const addMedicine = async (req, res) => {
     try {
         const {
@@ -14,14 +13,12 @@ const addMedicine = async (req, res) => {
             batches
         } = req.body;
 
-        // Check required fields
         if (!name || !description || !category || price === undefined) {
             return res.status(400).json({
                 message: "Please enter all required fields"
             });
         }
 
-        // Create medicine
         const medicine = new Medicine({
             name,
             description,
@@ -32,7 +29,6 @@ const addMedicine = async (req, res) => {
             batches
         });
 
-        // Save medicine in MongoDB
         await medicine.save();
 
         res.status(201).json({
@@ -49,7 +45,6 @@ const addMedicine = async (req, res) => {
     }
 };
 
-// Get all medicines
 const getMedicines = async (req, res) => {
     try {
         const medicines = await Medicine.find();
@@ -66,7 +61,6 @@ const getMedicines = async (req, res) => {
     }
 };
 
-// Search medicines
 const searchMedicines = async (req, res) => {
     try {
         const search = req.query.search || "";
@@ -90,7 +84,6 @@ const searchMedicines = async (req, res) => {
     }
 };
 
-// Get single medicine by ID
 const getMedicineById = async (req, res) => {
     try {
         const medicine = await Medicine.findById(req.params.id);
@@ -112,7 +105,6 @@ const getMedicineById = async (req, res) => {
     }
 };
 
-// Update medicine
 const updateMedicine = async (req, res) => {
     try {
         const medicine = await Medicine.findById(req.params.id);
@@ -144,7 +136,6 @@ const updateMedicine = async (req, res) => {
     }
 };
 
-// Export functions
 module.exports = {
     addMedicine,
     getMedicines,

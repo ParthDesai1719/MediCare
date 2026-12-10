@@ -17,12 +17,10 @@ import {
 import API from "../services/api";
 import "../styles/App.css";
 
-// Home page component
 function Home() {
     const [search, setSearch] = useState("");
     const navigate = useNavigate();
 
-    // Get logged-in user information
     let user = null;
 
     try {
@@ -34,7 +32,6 @@ function Home() {
     const token = localStorage.getItem("token");
     const isCustomer = Boolean(token && user?.role === "customer");
 
-    // Handle homepage medicine search
     const handleSearch = (e) => {
         e.preventDefault();
 
@@ -47,7 +44,6 @@ function Home() {
         }
     };
 
-    // Handle customer logout
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -60,7 +56,6 @@ function Home() {
     return (
         <div className="app">
 
-            {/* Navbar */}
             <nav className="navbar">
 
                 <Link to="/" className="logo">
@@ -117,7 +112,6 @@ function Home() {
                 </div>
             </nav>
 
-            {/* Hero Section */}
             <section className="hero">
                 <div className="hero-content">
 
@@ -135,7 +129,6 @@ function Home() {
                         healthcare products from the comfort of your home.
                     </p>
 
-                    {/* Medicine Search */}
                     <form className="search-box" onSubmit={handleSearch}>
                         <Search size={21} />
 
@@ -179,7 +172,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Categories Section */}
             <section className="categories section">
                 <div className="section-heading">
                     <div>
@@ -208,7 +200,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Features Section */}
             <section className="features section">
 
                 <div className="feature-card">
@@ -237,7 +228,6 @@ function Home() {
 
             </section>
 
-            {/* Footer */}
             <footer className="footer">
                 <Link to="/" className="logo">
                     <HeartPulse size={25} />

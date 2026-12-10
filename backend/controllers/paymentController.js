@@ -3,13 +3,11 @@ const Razorpay = require("razorpay");
 const crypto = require("crypto");
 const Order = require("../models/Order");
 
-// Initialize Razorpay using environment credentials
 const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID,
     key_secret: process.env.RAZORPAY_KEY_SECRET
 });
 
-// Create Razorpay payment order
 const createPaymentOrder = async (req, res) => {
     try {
         const { orderId } = req.body;
@@ -21,7 +19,6 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Find the customer's order
         const order = await Order.findOne({
             _id: orderId,
             customer: req.user._id
@@ -55,7 +52,6 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Require pharmacist approval before payment for Rx orders
         if (order.prescription.status === "pending") {
             return res.status(400).json({
                 success: false,
@@ -70,7 +66,6 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Ensure stock has actually been reserved
         if (!order.stockDeducted) {
             return res.status(400).json({
                 success: false,
@@ -78,7 +73,6 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Ensure the order is awaiting payment
         if (order.orderStatus !== "pending_payment") {
             return res.status(400).json({
                 success: false,
@@ -86,7 +80,6 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Check the reservation expiry
         const now = new Date();
 
         if (
@@ -99,7 +92,6 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Razorpay accepts amounts in paise
         const amountInPaise = Math.round(order.totalAmount * 100);
 
         if (!Number.isSafeInteger(amountInPaise) || amountInPaise <= 0) {
@@ -109,14 +101,12 @@ const createPaymentOrder = async (req, res) => {
             });
         }
 
-        // Create a fresh Razorpay payment order for this attempt
         const razorpayOrder = await razorpay.orders.create({
             amount: amountInPaise,
             currency: "INR",
             receipt: `medicare_${order._id}`
         });
 
-        // Save the latest Razorpay order only if reservation is still valid
         const updatedOrder = await Order.findOneAndUpdate(
             {
                 _id: order._id,
@@ -173,7 +163,6 @@ const createPaymentOrder = async (req, res) => {
     }
 };
 
-// Verify Razorpay payment
 const verifyPayment = async (req, res) => {
     try {
         const {
@@ -195,7 +184,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Find the customer's order
         const order = await Order.findOne({
             _id: orderId,
             customer: req.user._id
@@ -208,7 +196,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Handle duplicate verification
         if (order.paymentStatus === "paid") {
             if (order.razorpayPaymentId === razorpay_payment_id) {
                 return res.status(200).json({
@@ -255,7 +242,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Ensure this Razorpay order belongs to the latest payment attempt
         if (order.razorpayOrderId !== razorpay_order_id) {
             return res.status(400).json({
                 success: false,
@@ -263,7 +249,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Verify payment signature using Razorpay secret
         const generatedSignature = crypto
             .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
             .update(`${razorpay_order_id}|${razorpay_payment_id}`)
@@ -283,7 +268,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Verify Razorpay order details
         const razorpayOrder = await razorpay.orders.fetch(
             razorpay_order_id
         );
@@ -299,7 +283,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Fetch payment and verify successful capture
         const payment = await razorpay.payments.fetch(
             razorpay_payment_id
         );
@@ -316,9 +299,6 @@ const verifyPayment = async (req, res) => {
             });
         }
 
-        // Only accept payment while the reservation is still valid.
-        // This conditional update prevents a late verification request
-        // from reviving an expired or cancelled order.
         const updatedOrder = await Order.findOneAndUpdate(
             {
                 _id: order._id,
@@ -343,8 +323,6 @@ const verifyPayment = async (req, res) => {
                     paymentVerifiedAt: new Date(),
                     orderStatus: "processing",
 
-                    // Reservation is complete after successful payment.
-                    // Stock remains deducted.
                     stockReservedAt: null,
                     stockReservationExpiresAt: null
                 }
@@ -357,7 +335,6 @@ const verifyPayment = async (req, res) => {
 
         if (!updatedOrder) {
 
-            // Check whether another verification request completed payment
             const latestOrder = await Order.findOne({
                 _id: order._id,
                 customer: req.user._id
@@ -375,8 +352,6 @@ const verifyPayment = async (req, res) => {
                 });
             }
 
-            // Razorpay confirms capture, but MediCare could not accept
-            // payment because the reservation expired or the order changed.
             console.error(
                 "PAYMENT RECONCILIATION REQUIRED:",
                 {
@@ -411,7 +386,6 @@ const verifyPayment = async (req, res) => {
     }
 };
 
-// Record a failed payment attempt
 const markPaymentFailed = async (req, res) => {
     try {
         const { orderId, reason, razorpayOrderId } = req.body;
@@ -449,7 +423,6 @@ const markPaymentFailed = async (req, res) => {
             });
         }
 
-        // Ignore failure callbacks from older payment attempts
         if (
             razorpayOrderId &&
             razorpayOrderId !== order.razorpayOrderId
@@ -460,7 +433,6 @@ const markPaymentFailed = async (req, res) => {
             });
         }
 
-        // Update only if the reservation is still active
         const updatedOrder = await Order.findOneAndUpdate(
             {
                 _id: order._id,

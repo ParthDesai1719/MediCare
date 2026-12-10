@@ -1,7 +1,4 @@
 
-/* =========================================
-   1. RESET AND THEME VARIABLES
-========================================= */
 
 :root {
     --primary: #064e3b;
@@ -33,10 +30,6 @@ html {
     background: var(--white);
     min-height: 100vh;
 }
-
-/* =========================================
-   2. NAVBAR SECTION
-========================================= */
 
 .navbar {
     min-height: 80px;
@@ -91,10 +84,6 @@ html {
     font-weight: bold;
 }
 
-/* =========================================
-   3. REGISTER BUTTON
-========================================= */
-
 .register-btn {
     display: inline-flex;
     align-items: center;
@@ -114,10 +103,6 @@ html {
     background: var(--primary-dark);
 }
 
-/* =========================================
-   4. SHOPPING CART BUTTON
-========================================= */
-
 .cart-btn {
     display: inline-flex;
     align-items: center;
@@ -133,10 +118,6 @@ html {
 .cart-btn:hover {
     background: var(--primary-dark);
 }
-
-/* =========================================
-   5. HOME PAGE LOGOUT BUTTON
-========================================= */
 
 .navbar .nav-actions .home-logout-btn {
     display: inline-flex;
@@ -167,10 +148,6 @@ html {
 .navbar .nav-actions .home-logout-btn svg {
     flex-shrink: 0;
 }
-
-/* =========================================
-   6. HERO SECTION
-========================================= */
 
 .hero {
     padding: 80px 10%;
@@ -213,10 +190,6 @@ html {
     line-height: 1.8;
     margin-bottom: 25px;
 }
-
-/* =========================================
-   7. MEDICINE SEARCH BOX
-========================================= */
 
 .search-box {
     display: flex;
@@ -263,10 +236,6 @@ html {
     background: var(--primary-dark);
 }
 
-/* =========================================
-   8. HERO FEATURES
-========================================= */
-
 .hero-features {
     display: flex;
     gap: 25px;
@@ -284,10 +253,6 @@ html {
 .hero-features svg {
     color: var(--primary-light);
 }
-
-/* =========================================
-   9. HERO IMAGE
-========================================= */
 
 .hero-image {
     width: 350px;
@@ -335,10 +300,6 @@ html {
     color: var(--muted);
 }
 
-/* =========================================
-   10. COMMON SECTION STYLING
-========================================= */
-
 .section {
     padding: 70px 10%;
 }
@@ -368,10 +329,6 @@ html {
 .section-heading a:hover {
     color: var(--orange);
 }
-
-/* =========================================
-   11. CATEGORY SECTION
-========================================= */
 
 .category-grid {
     display: grid;
@@ -431,10 +388,6 @@ html {
     color: var(--muted);
 }
 
-/* =========================================
-   12. FEATURES SECTION
-========================================= */
-
 .features {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -484,10 +437,6 @@ html {
     font-size: 14px;
 }
 
-/* =========================================
-   13. FOOTER SECTION
-========================================= */
-
 .footer {
     padding: 30px 10%;
     display: flex;
@@ -501,10 +450,6 @@ html {
     color: var(--muted);
     font-size: 13px;
 }
-
-/* =========================================
-   14. TABLET RESPONSIVENESS
-========================================= */
 
 @media (max-width: 850px) {
     .navbar {
@@ -528,10 +473,6 @@ html {
         grid-template-columns: repeat(2, 1fr);
     }
 }
-
-/* =========================================
-   15. MOBILE RESPONSIVENESS
-========================================= */
 
 @media (max-width: 600px) {
     .navbar {

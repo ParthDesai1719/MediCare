@@ -226,8 +226,6 @@
     color: #82958d !important;
 }
 
-/* Form */
-
 .admin-medicine-form-card {
     padding: 24px;
     margin-bottom: 25px;
@@ -392,9 +390,6 @@
         max-width: 100%;
     }
 }
-
-
-/* Medicine Image Picker */
 
 .admin-image-picker {
     display: flex;

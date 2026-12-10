@@ -1,13 +1,12 @@
 
- // Import required packages
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 
-// Load environment variables before importing routes
 dotenv.config();
 
-// Import routes
 const authRoutes = require("./routes/authRoutes");
 const medicineRoutes = require("./routes/medicineRoutes");
 const orderRoutes = require("./routes/orderRoutes");
@@ -15,21 +14,16 @@ const pharmacistRoutes = require("./routes/pharmacistRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 
-// Import database connection
 const connectDB = require("./config/db");
 
-// Import stock reservation worker
 const {
     startStockReservationWorker
 } = require("./services/stockReservationWorker");
 
-// Initialize Express application
 const app = express();
 
-// Middleware
 app.use(cors());
 
-// Increased request size limit for Base64 medicine images
 app.use(express.json({ limit: "5mb" }));
 
 app.use(express.urlencoded({
@@ -37,39 +31,40 @@ app.use(express.urlencoded({
     limit: "5mb"
 }));
 
-// Authentication routes
 app.use("/api/auth", authRoutes);
 
-// Medicine routes
 app.use("/api/medicines", medicineRoutes);
 
-// Order routes
 app.use("/api/orders", orderRoutes);
 
-// Payment routes
 app.use("/api/payments", paymentRoutes);
 
-// Pharmacist routes
 app.use("/api/pharmacist", pharmacistRoutes);
 
-// Admin routes
 app.use("/api/admin", adminRoutes);
 
-// Basic test route
-app.get("/", (req, res) => {
-    res.send("MediCare API is running!");
+app.get("/api/health", (req, res) => {
+    res.json({ status: "ok" });
 });
 
-// Start server
+const frontendDistPath = path.join(__dirname, "..", "frontend", "dist");
+if (fs.existsSync(frontendDistPath)) {
+    app.use(express.static(frontendDistPath));
+    app.get(/^(?!\/api).*/, (req, res) => {
+        res.sendFile(path.join(frontendDistPath, "index.html"));
+    });
+} else {
+    app.get("/", (req, res) => {
+        res.send("MediCare API is running!");
+    });
+}
+
 const startServer = async () => {
     try {
-        // Connect to MongoDB
         await connectDB();
 
-        // Start automatic stock reservation expiry worker
         await startStockReservationWorker();
 
-        // Start Express server
         const PORT = process.env.PORT || 5000;
 
         app.listen(PORT, () => {

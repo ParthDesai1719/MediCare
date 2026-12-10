@@ -17,7 +17,6 @@ const {
     pharmacistOnly
 } = require("../middleware/authMiddleware");
 
-// Dashboard statistics
 router.get(
     "/dashboard-stats",
     protect,
@@ -25,7 +24,6 @@ router.get(
     getDashboardStats
 );
 
-// Get all orders
 router.get(
     "/orders",
     protect,
@@ -33,7 +31,6 @@ router.get(
     getAllOrders
 );
 
-// Update order status
 router.put(
     "/orders/:id/status",
     protect,
@@ -41,7 +38,6 @@ router.put(
     updateOrderStatus
 );
 
-// Get pending prescriptions
 router.get(
     "/pending-prescriptions",
     protect,
@@ -49,7 +45,6 @@ router.get(
     getPendingPrescriptions
 );
 
-// Approve or reject prescriptions
 router.put(
     "/review-prescription/:id",
     protect,
@@ -57,7 +52,6 @@ router.put(
     reviewPrescription
 );
 
-// View prescription securely
 router.get(
     "/view-prescription/:id",
     protect,

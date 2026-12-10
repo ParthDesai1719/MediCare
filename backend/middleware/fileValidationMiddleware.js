@@ -2,18 +2,14 @@
 const fs = require("fs");
 const path = require("path");
 
-// Validate the actual contents of an uploaded file
 const validatePrescriptionFile = async (req, res, next) => {
     try {
-        // No uploaded file to validate
         if (!req.file) {
             return next();
         }
 
-        // Import file-type (ES module)
         const { fileTypeFromFile } = await import("file-type");
 
-        // Detect actual file type using file contents
         const detectedType = await fileTypeFromFile(req.file.path);
 
         const allowedTypes = [
@@ -35,7 +31,6 @@ const validatePrescriptionFile = async (req, res, next) => {
     } catch (error) {
         console.error("File Validation Error:", error.message);
 
-        // Remove uploaded file if validation fails
         if (req.file && fs.existsSync(req.file.path)) {
             await fs.promises.unlink(req.file.path).catch(() => {});
         }

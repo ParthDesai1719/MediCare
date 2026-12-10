@@ -1,7 +1,6 @@
 
 const mongoose = require("mongoose");
 
-// Define Batch Schema
 const batchSchema = new mongoose.Schema(
     {
         batchNumber: {
@@ -23,7 +22,6 @@ const batchSchema = new mongoose.Schema(
     }
 );
 
-// Define Medicine Schema
 const medicineSchema = new mongoose.Schema(
     {
         name: {
@@ -68,7 +66,6 @@ const medicineSchema = new mongoose.Schema(
     }
 );
 
-// Create and export Medicine Model
 const Medicine = mongoose.model("Medicine", medicineSchema);
 
 module.exports = Medicine;

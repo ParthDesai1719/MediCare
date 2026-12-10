@@ -13,7 +13,6 @@ import {
 import API from "../services/api";
 import "../styles/Login.css";
 
-// Login page component
 function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -24,10 +23,8 @@ function Login() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Remember the originally requested page
     const redirectPath = location.state?.from?.pathname;
 
-    // Handle login form submission
     const handleLogin = async (e) => {
         e.preventDefault();
 
@@ -35,7 +32,6 @@ function Login() {
         setLoading(true);
 
         try {
-            // Send login details to backend
             const response = await API.post("/auth/login", {
                 email,
                 password
@@ -43,15 +39,12 @@ function Login() {
 
             const { token, user } = response.data;
 
-            // Save login information
             localStorage.setItem("token", token);
             localStorage.setItem("user", JSON.stringify(user));
 
-            // Set authorization header
             API.defaults.headers.common["Authorization"] =
                 `Bearer ${token}`;
 
-            // Role-based dashboard redirection
             let dashboardPath = "/";
 
             if (user.role === "customer") {
@@ -62,8 +55,6 @@ function Login() {
                 dashboardPath = "/admin/dashboard";
             }
 
-            // Preserve requested page only when it belongs
-            // to the user's own role
             const validRedirect =
                 user.role === "pharmacist" &&
                 redirectPath?.startsWith("/pharmacist/");
@@ -100,7 +91,6 @@ function Login() {
 
             <div className="login-card">
 
-                {/* Logo */}
                 <Link to="/" className="login-logo">
                     <HeartPulse size={35} />
                     <span>MediCare</span>
@@ -112,10 +102,8 @@ function Login() {
                     Sign in to continue to your account
                 </p>
 
-                {/* Login Form */}
                 <form onSubmit={handleLogin}>
 
-                    {/* Email */}
                     <div className="login-input-group">
                         <label>Email Address</label>
 
@@ -132,7 +120,6 @@ function Login() {
                         </div>
                     </div>
 
-                    {/* Password */}
                     <div className="login-input-group">
                         <label>Password</label>
 
@@ -161,14 +148,12 @@ function Login() {
                         </div>
                     </div>
 
-                    {/* Error Message */}
                     {error && (
                         <p className="login-error">
                             {error}
                         </p>
                     )}
 
-                    {/* Login Button */}
                     <button
                         type="submit"
                         className="login-submit-btn"
@@ -179,13 +164,11 @@ function Login() {
 
                 </form>
 
-                {/* Registration Link */}
                 <p className="register-link">
                     Don't have an account?
                     <Link to="/register"> Create Account</Link>
                 </p>
 
-                {/* Back to Home */}
                 <Link to="/" className="back-home">
                     Back to Home
                 </Link>

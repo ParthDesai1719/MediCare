@@ -10,7 +10,6 @@ const {
     restoreMedicineStock
 } = require("./stockHelper");
 
-// Get all registered users
 const getAllUsers = async (req, res) => {
     try {
         const users = await User.find().select("-password");
@@ -27,7 +26,6 @@ const getAllUsers = async (req, res) => {
     }
 };
 
-// Get all orders
 const getAllOrders = async (req, res) => {
     try {
         const orders = await Order.find()
@@ -47,7 +45,6 @@ const getAllOrders = async (req, res) => {
     }
 };
 
-// Get dashboard statistics
 const getDashboardStats = async (req, res) => {
     try {
         const totalUsers = await User.countDocuments();
@@ -75,7 +72,6 @@ const getDashboardStats = async (req, res) => {
     }
 };
 
-// Get medicine batches expiring within 30 days
 const getExpiringBatches = async (req, res) => {
     try {
         const today = new Date();
@@ -129,7 +125,6 @@ const getExpiringBatches = async (req, res) => {
     }
 };
 
-// Add a new batch to a medicine
 const addMedicineBatch = async (req, res) => {
     try {
         const { batchNumber, quantity, expiryDate } = req.body;
@@ -192,7 +187,6 @@ const addMedicineBatch = async (req, res) => {
     }
 };
 
-// Update an existing medicine batch
 const updateMedicineBatch = async (req, res) => {
     try {
         const { quantity, expiryDate } = req.body;
@@ -213,7 +207,6 @@ const updateMedicineBatch = async (req, res) => {
             });
         }
 
-        // Prevent changing a batch referenced by an active reservation
         const activeReservationExists = await Order.exists({
             stockDeducted: true,
             orderStatus: {
@@ -267,7 +260,6 @@ const updateMedicineBatch = async (req, res) => {
     }
 };
 
-// Delete a medicine batch
 const deleteMedicineBatch = async (req, res) => {
     try {
         const medicine = await Medicine.findById(req.params.id);
@@ -286,7 +278,6 @@ const deleteMedicineBatch = async (req, res) => {
             });
         }
 
-        // Prevent deletion if an active order references this batch
         const activeReservationExists = await Order.exists({
             stockDeducted: true,
             orderStatus: {
@@ -319,7 +310,6 @@ const deleteMedicineBatch = async (req, res) => {
     }
 };
 
-// Create a pharmacist account
 const createPharmacist = async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -374,7 +364,6 @@ const createPharmacist = async (req, res) => {
     }
 };
 
-// Update order status
 const updateOrderStatus = async (req, res) => {
     const session = await mongoose.startSession();
 
@@ -404,7 +393,6 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("ORDER_NOT_FOUND");
             }
 
-            // Payment must be completed before shipping or delivery
             if (
                 (orderStatus === "shipped" ||
                     orderStatus === "delivered") &&
@@ -413,7 +401,6 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("PAYMENT_NOT_COMPLETED");
             }
 
-            // Validate shipping transition
             if (
                 orderStatus === "shipped" &&
                 order.orderStatus !== "processing"
@@ -421,7 +408,6 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("INVALID_SHIPPING_STATUS");
             }
 
-            // Validate delivery transition
             if (
                 orderStatus === "delivered" &&
                 order.orderStatus !== "shipped"
@@ -429,7 +415,6 @@ const updateOrderStatus = async (req, res) => {
                 throw new Error("INVALID_DELIVERY_STATUS");
             }
 
-            // Cancel an eligible order
             if (orderStatus === "cancelled") {
 
                 if (
@@ -442,12 +427,10 @@ const updateOrderStatus = async (req, res) => {
                     throw new Error("ORDER_CANNOT_BE_CANCELLED");
                 }
 
-                // Do not cancel paid orders until refund handling exists
                 if (order.paymentStatus === "paid") {
                     throw new Error("PAID_ORDER_REFUND_REQUIRED");
                 }
 
-                // Restore stock to the original batches exactly once
                 if (order.stockDeducted) {
 
                     for (const item of order.items) {
@@ -469,7 +452,6 @@ const updateOrderStatus = async (req, res) => {
                     order.stockDeducted = false;
                 }
 
-                // Clear reservation timestamps
                 order.stockReservedAt = null;
                 order.stockReservationExpiresAt = null;
             }
@@ -532,7 +514,6 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
-// Export controller functions
 module.exports = {
     getAllUsers,
     getAllOrders,

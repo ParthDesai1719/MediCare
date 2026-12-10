@@ -1,7 +1,4 @@
 
-/* =========================================
-   1. CART PAGE
-========================================= */
 
 .cart-page {
     min-height: 100vh;
@@ -11,10 +8,6 @@
     color: #173d35;
     font-family: Arial, sans-serif;
 }
-
-/* =========================================
-   2. PAGE HEADER
-========================================= */
 
 .cart-header {
     margin-bottom: 35px;
@@ -32,20 +25,12 @@
     font-size: 15px;
 }
 
-/* =========================================
-   3. CART LAYOUT
-========================================= */
-
 .cart-container {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 350px;
     gap: 25px;
     align-items: start;
 }
-
-/* =========================================
-   4. CART ITEMS SECTION
-========================================= */
 
 .cart-items-section {
     background: #ffffff;
@@ -75,10 +60,6 @@
     margin-right: auto;
 }
 
-/* =========================================
-   5. CLEAR CART BUTTON
-========================================= */
-
 .clear-cart-btn {
     display: inline-flex;
     align-items: center;
@@ -100,10 +81,6 @@
     color: #ffffff;
     border-color: #c24136;
 }
-
-/* =========================================
-   6. EMPTY CART
-========================================= */
 
 .empty-cart {
     text-align: center;
@@ -134,10 +111,6 @@
     margin-bottom: 25px;
 }
 
-/* =========================================
-   7. CONTINUE SHOPPING BUTTON
-========================================= */
-
 .continue-shopping-btn {
     display: inline-flex;
     align-items: center;
@@ -156,10 +129,6 @@
 .continue-shopping-btn:hover {
     background: #0f766e;
 }
-
-/* =========================================
-   8. CART ITEMS LIST
-========================================= */
 
 .cart-items-list {
     display: flex;
@@ -222,10 +191,6 @@
     font-weight: 600;
 }
 
-/* =========================================
-   9. QUANTITY CONTROLS
-========================================= */
-
 .cart-quantity {
     display: flex;
     align-items: center;
@@ -260,10 +225,6 @@
     font-size: 14px;
 }
 
-/* =========================================
-   10. ITEM SUBTOTAL
-========================================= */
-
 .cart-item-subtotal {
     min-width: 85px;
     text-align: right;
@@ -271,10 +232,6 @@
     font-size: 15px;
     font-weight: 700;
 }
-
-/* =========================================
-   11. REMOVE ITEM BUTTON
-========================================= */
 
 .remove-cart-item {
     width: 34px;
@@ -294,10 +251,6 @@
 .remove-cart-item:hover {
     background: #fff0ed;
 }
-
-/* =========================================
-   12. ORDER SUMMARY
-========================================= */
 
 .cart-summary {
     background: #ffffff;
@@ -345,10 +298,6 @@
     color: #008f68;
 }
 
-/* =========================================
-   13. CHECKOUT BUTTON
-========================================= */
-
 .checkout-btn {
     width: 100%;
     min-height: 48px;
@@ -375,10 +324,6 @@
     cursor: not-allowed;
 }
 
-/* =========================================
-   14. SECURITY MESSAGE
-========================================= */
-
 .cart-security {
     display: flex;
     align-items: center;
@@ -388,10 +333,6 @@
     font-size: 12px;
     margin-top: 20px;
 }
-
-/* =========================================
-   15. BACK TO MEDICINES
-========================================= */
 
 .back-to-medicines {
     display: inline-flex;
@@ -408,10 +349,6 @@
 .back-to-medicines:hover {
     color: #f97316;
 }
-
-/* =========================================
-   16. TABLET RESPONSIVENESS
-========================================= */
 
 @media (max-width: 1000px) {
     .cart-container {
@@ -433,10 +370,6 @@
         position: static;
     }
 }
-
-/* =========================================
-   17. MOBILE RESPONSIVENESS
-========================================= */
 
 @media (max-width: 550px) {
     .cart-page {

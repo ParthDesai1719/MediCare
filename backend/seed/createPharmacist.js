@@ -11,17 +11,14 @@ const User = require("../models/User");
 
 const createPharmacist = async () => {
     try {
-        // Pharmacist credentials
         const name = "Pharmacist";
         const email = "pharmacist@medicare.com";
         const password = "pharmacist@123";
 
         console.log("Connecting to MongoDB...");
 
-        // Connect to database
         await connectDB();
 
-        // Check whether account already exists
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
@@ -37,10 +34,8 @@ const createPharmacist = async () => {
             );
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create pharmacist account
         const pharmacist = new User({
             name,
             email,

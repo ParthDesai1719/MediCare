@@ -20,7 +20,6 @@ import API from "../services/api";
 import { useCart } from "../context/CartContext";
 import "../styles/Checkout.css";
 
-// Load Razorpay Checkout script
 const loadRazorpayScript = () => {
     return new Promise((resolve) => {
         if (window.Razorpay) {
@@ -38,7 +37,6 @@ const loadRazorpayScript = () => {
     });
 };
 
-// Checkout page component
 function Checkout() {
     const { cartItems, cartTotal } = useCart();
 
@@ -57,12 +55,10 @@ function Checkout() {
     const [error, setError] = useState("");
     const [successOrder, setSuccessOrder] = useState(null);
 
-    // Check whether any medicine requires a prescription
     const requiresPrescription = cartItems.some(
         (item) => item.rxRequired
     );
 
-    // Get logged-in customer information
     let user = null;
 
     try {
@@ -71,7 +67,6 @@ function Checkout() {
         user = null;
     }
 
-    // Load customer's saved address
     useEffect(() => {
         const fetchAddress = async () => {
             try {
@@ -99,7 +94,6 @@ function Checkout() {
         fetchAddress();
     }, []);
 
-    // Handle address field changes
     const handleAddressChange = (e) => {
         const { name, value } = e.target;
 
@@ -109,7 +103,6 @@ function Checkout() {
         }));
     };
 
-    // Handle prescription selection
     const handlePrescriptionChange = (e) => {
         const file = e.target.files?.[0];
 
@@ -142,7 +135,6 @@ function Checkout() {
         setPrescription(file);
     };
 
-    // Record failed or cancelled payment
     const recordFailedPayment = async (
         orderId,
         razorpayOrderId,
@@ -166,7 +158,6 @@ function Checkout() {
         }
     };
 
-    // Open Razorpay for an existing MediCare order
     const initiatePayment = async (order) => {
         if (!order?._id) {
             setError("Invalid order. Please try again.");
@@ -177,7 +168,6 @@ function Checkout() {
         setPaymentLoading(true);
 
         try {
-            // Load Razorpay checkout
             const scriptLoaded = await loadRazorpayScript();
 
             if (!scriptLoaded) {
@@ -186,7 +176,6 @@ function Checkout() {
                 );
             }
 
-            // Request a Razorpay order from backend
             const response = await API.post("/payments/create-order", {
                 orderId: order._id
             });
@@ -241,7 +230,6 @@ function Checkout() {
                     color: "#064e3b"
                 },
 
-                // Verify payment on the backend
                 handler: async (paymentResponse) => {
                     paymentResponseReceived = true;
                     setPaymentLoading(true);
@@ -298,7 +286,6 @@ function Checkout() {
 
             const razorpay = new window.Razorpay(options);
 
-            // Handle payment failures
             razorpay.on("payment.failed", async (paymentResponse) => {
                 paymentResponseReceived = false;
 
@@ -330,7 +317,6 @@ function Checkout() {
         }
     };
 
-    // Place customer order
     const handleCheckout = async (e) => {
         e.preventDefault();
 
@@ -349,10 +335,8 @@ function Checkout() {
         setSubmitting(true);
 
         try {
-            // Save or update customer's reusable address
             await API.put("/auth/address", address);
 
-            // Prepare multipart order data
             const formData = new FormData();
 
             const items = cartItems.map((item) => ({
@@ -366,15 +350,12 @@ function Checkout() {
                 formData.append("prescription", prescription);
             }
 
-            // Create MediCare order
             const response = await API.post("/orders", formData);
 
             const createdOrder = response.data.order;
 
             setSuccessOrder(createdOrder);
 
-            // Prescription orders wait for pharmacist approval.
-            // Normal orders proceed directly to Razorpay.
             if (
                 createdOrder.prescription?.status === "not_required"
             ) {
@@ -391,7 +372,6 @@ function Checkout() {
         }
     };
 
-    // Empty cart handling
     if (!loadingAddress && cartItems.length === 0 && !successOrder) {
         return (
             <div className="checkout-page">
@@ -408,7 +388,6 @@ function Checkout() {
         );
     }
 
-    // Order confirmation screen
     if (successOrder) {
         const isPrescriptionPending =
             successOrder.prescription?.status === "pending";
@@ -545,7 +524,6 @@ function Checkout() {
     return (
         <div className="checkout-page">
 
-            {/* Page Header */}
             <div className="checkout-header">
                 <Link to="/cart" className="checkout-back">
                     <ArrowLeft size={18} />
@@ -566,10 +544,8 @@ function Checkout() {
             ) : (
                 <form onSubmit={handleCheckout} className="checkout-layout">
 
-                    {/* Left Section */}
                     <div className="checkout-main">
 
-                        {/* Delivery Address */}
                         <section className="checkout-card">
                             <div className="checkout-section-heading">
                                 <MapPin size={23} />
@@ -671,7 +647,6 @@ function Checkout() {
                             </div>
                         </section>
 
-                        {/* Prescription Upload */}
                         {requiresPrescription && (
                             <section className="checkout-card">
                                 <div className="checkout-section-heading">
@@ -716,7 +691,6 @@ function Checkout() {
 
                     </div>
 
-                    {/* Right Section: Order Summary */}
                     <aside className="checkout-summary">
                         <div className="checkout-summary-heading">
                             <Package size={22} />

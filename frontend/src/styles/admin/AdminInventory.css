@@ -71,8 +71,6 @@
     background: #fff0ee;
 }
 
-/* Statistics */
-
 .admin-inventory-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -140,8 +138,6 @@
     color: #9ba9a2;
     font-size: 10px;
 }
-
-/* Expiry Alerts */
 
 .admin-expiry-card,
 .admin-inventory-table-card,
@@ -240,8 +236,6 @@
     font-size: 13px;
 }
 
-/* Batch Form */
-
 .admin-inventory-form-heading {
     margin-bottom: 22px;
 }
@@ -317,8 +311,6 @@
     font-weight: 600;
     cursor: pointer;
 }
-
-/* Inventory Table */
 
 .admin-inventory-table-heading {
     margin-bottom: 20px;
@@ -468,8 +460,6 @@
     text-align: center;
     color: #82958d !important;
 }
-
-/* Responsive */
 
 @media (max-width: 1000px) {
     .admin-inventory-stats {

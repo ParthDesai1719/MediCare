@@ -3,15 +3,12 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 
-// Set the upload folder
 const uploadFolder = path.join(__dirname, "../uploads/prescriptions");
 
-// Create folder if it does not exist
 if (!fs.existsSync(uploadFolder)) {
     fs.mkdirSync(uploadFolder, { recursive: true });
 }
 
-// Set where uploaded files will be stored
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, uploadFolder);
@@ -26,7 +23,6 @@ const storage = multer.diskStorage({
     }
 });
 
-// Check allowed file types
 const fileFilter = (req, file, cb) => {
     const allowedTypes = {
         ".pdf": "application/pdf",
@@ -45,7 +41,6 @@ const fileFilter = (req, file, cb) => {
     }
 };
 
-// Configure multer
 const upload = multer({
     storage: storage,
     fileFilter: fileFilter,

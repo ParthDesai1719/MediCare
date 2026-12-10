@@ -1,8 +1,9 @@
 
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../../services/api";
 import "./PharmacistDashboard.css";
 
-const API_URL = "http://localhost:5000/api/pharmacist";
+const API_URL = `${API_BASE_URL}/pharmacist`;
 
 function PharmacistDashboard() {
     const [stats, setStats] = useState({

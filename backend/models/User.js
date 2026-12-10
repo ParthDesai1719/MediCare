@@ -1,7 +1,6 @@
 
 const mongoose = require("mongoose");
 
-// Saved delivery address schema
 const savedAddressSchema = new mongoose.Schema(
     {
         phone: {
@@ -39,7 +38,6 @@ const savedAddressSchema = new mongoose.Schema(
     }
 );
 
-// Define the User Schema
 const userSchema = new mongoose.Schema(
     {
         name: {
@@ -68,7 +66,6 @@ const userSchema = new mongoose.Schema(
             default: "customer"
         },
 
-        // Reusable saved delivery address
         savedAddress: {
             type: savedAddressSchema,
             default: () => ({})
@@ -79,7 +76,6 @@ const userSchema = new mongoose.Schema(
     }
 );
 
-// Create and export User Model
 const User = mongoose.model("User", userSchema);
 
 module.exports = User;

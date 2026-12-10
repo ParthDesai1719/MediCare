@@ -14,7 +14,6 @@ import {
 import API from "../services/api";
 import "../styles/Register.css";
 
-// Registration page component
 function Register() {
     const navigate = useNavigate();
 
@@ -30,7 +29,6 @@ function Register() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    // Handle registration form submission
     const handleRegister = async (e) => {
         e.preventDefault();
         setError("");
@@ -48,7 +46,6 @@ function Register() {
         setLoading(true);
 
         try {
-            // Register customer in the backend
             const response = await API.post("/auth/register", {
                 name: name.trim(),
                 email: email.trim().toLowerCase(),
@@ -61,14 +58,11 @@ function Register() {
                 throw new Error("Invalid registration response from server.");
             }
 
-            // Save authentication details
             localStorage.setItem("token", token);
             localStorage.setItem("user", JSON.stringify(user));
 
-            // Update Axios authorization header
             API.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-            // Redirect to customer home/dashboard
             navigate("/", { replace: true });
 
         } catch (err) {
@@ -87,7 +81,6 @@ function Register() {
 
             <div className="register-card">
 
-                {/* Logo */}
                 <Link to="/" className="register-logo">
                     <HeartPulse size={35} />
                     <span>MediCare</span>
@@ -99,10 +92,8 @@ function Register() {
                     Join MediCare and manage your healthcare easily
                 </p>
 
-                {/* Registration Form */}
                 <form onSubmit={handleRegister}>
 
-                    {/* Full Name */}
                     <div className="register-input-group">
                         <label>Full Name</label>
 
@@ -119,7 +110,6 @@ function Register() {
                         </div>
                     </div>
 
-                    {/* Email */}
                     <div className="register-input-group">
                         <label>Email Address</label>
 
@@ -136,7 +126,6 @@ function Register() {
                         </div>
                     </div>
 
-                    {/* Phone */}
                     <div className="register-input-group">
                         <label>Phone Number</label>
 
@@ -152,7 +141,6 @@ function Register() {
                         </div>
                     </div>
 
-                    {/* Password */}
                     <div className="register-input-group">
                         <label>Password</label>
 
@@ -182,7 +170,6 @@ function Register() {
                         </div>
                     </div>
 
-                    {/* Confirm Password */}
                     <div className="register-input-group">
                         <label>Confirm Password</label>
 
@@ -213,14 +200,12 @@ function Register() {
                         </div>
                     </div>
 
-                    {/* Error Message */}
                     {error && (
                         <p className="register-error">
                             {error}
                         </p>
                     )}
 
-                    {/* Submit Button */}
                     <button
                         type="submit"
                         className="register-submit-btn"
@@ -231,7 +216,6 @@ function Register() {
 
                 </form>
 
-                {/* Login Link */}
                 <p className="register-login-link">
                     Already have an account?
                     <Link to="/login"> Login</Link>

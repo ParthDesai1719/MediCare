@@ -23,7 +23,6 @@ const initialForm = {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Compare calendar dates consistently, without UTC/local timezone shifts.
 const getDateKey = (value) => {
     if (!value) return null;
 
@@ -73,7 +72,6 @@ function AdminInventory() {
     const [success, setSuccess] = useState("");
     const [today, setToday] = useState(getTodayDateKey);
 
-    // Fetch inventory and expiring batches
     const fetchInventory = async () => {
         try {
             setLoading(true);
@@ -108,7 +106,6 @@ function AdminInventory() {
         fetchInventory();
     }, []);
 
-    // Automatically update the current date every minute
     useEffect(() => {
         const interval = setInterval(() => {
             setToday(getTodayDateKey());
@@ -117,14 +114,12 @@ function AdminInventory() {
         return () => clearInterval(interval);
     }, []);
 
-    // Convert date to input format
     const formatDateForInput = (date) => {
         if (!date) return "";
 
         return new Date(date).toISOString().split("T")[0];
     };
 
-    // Open add batch form
     const openAddForm = () => {
         setEditingBatch(null);
 
@@ -138,7 +133,6 @@ function AdminInventory() {
         setShowForm(true);
     };
 
-    // Open edit batch form
     const openEditForm = (medicine, batch) => {
         setEditingBatch({
             medicineId: medicine._id,
@@ -159,7 +153,6 @@ function AdminInventory() {
         setShowForm(true);
     };
 
-    // Close form
     const closeForm = () => {
         setShowForm(false);
         setEditingBatch(null);
@@ -167,7 +160,6 @@ function AdminInventory() {
         setError("");
     };
 
-    // Handle inputs
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -177,7 +169,6 @@ function AdminInventory() {
         }));
     };
 
-    // Add or update batch
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -252,7 +243,6 @@ function AdminInventory() {
         }
     };
 
-    // Delete batch
     const handleDelete = async (medicine, batch) => {
         const confirmed = window.confirm(
             `Delete batch ${batch.batchNumber} of ${medicine.name}?`
@@ -281,7 +271,6 @@ function AdminInventory() {
         }
     };
 
-    // Flatten medicine batches for table display
     const allBatches = useMemo(() => {
         return medicines.flatMap((medicine) =>
             (medicine.batches || []).map((batch) => ({
@@ -293,20 +282,17 @@ function AdminInventory() {
         );
     }, [medicines]);
 
-    // Calculate total stock
     const totalStock = allBatches.reduce(
         (total, batch) => total + Number(batch.quantity || 0),
         0
     );
 
-    // Calculate expired batches
     const expiredBatches = allBatches.filter((batch) => {
         const expiryKey = getDateKey(batch.expiryDate);
 
         return expiryKey !== null && expiryKey < today;
     });
 
-    // Filter batches
     const filteredBatches = allBatches.filter((batch) => {
         const matchesSearch =
             `${batch.medicineName} ${batch.batchNumber} ${batch.category}`
@@ -340,7 +326,6 @@ function AdminInventory() {
         return matchesSearch && matchesFilter;
     });
 
-    // Get expiry status
     const getExpiryStatus = (date) => {
         const expiryKey = getDateKey(date);
 
@@ -377,7 +362,6 @@ function AdminInventory() {
 
     return (
         <div className="admin-inventory">
-            {/* Heading */}
             <div className="admin-inventory-heading">
                 <div>
                     <h1>Inventory Management</h1>
@@ -397,7 +381,6 @@ function AdminInventory() {
                 </button>
             </div>
 
-            {/* Alerts */}
             {success && (
                 <div className="admin-inventory-success">
                     {success}
@@ -411,7 +394,6 @@ function AdminInventory() {
                 </div>
             )}
 
-            {/* Statistics */}
             <div className="admin-inventory-stats">
                 <div className="admin-inventory-stat-card">
                     <div className="inventory-stat-icon stock">
@@ -458,7 +440,6 @@ function AdminInventory() {
                 </div>
             </div>
 
-                        {/* Expiry Alerts */}
             <div className="admin-expiry-card">
                 <div className="admin-expiry-heading">
                     <div>
@@ -509,7 +490,6 @@ function AdminInventory() {
                 )}
             </div>
 
-            {/* Batch Form */}
             {showForm && (
                 <div className="admin-inventory-form-card">
                     <div className="admin-inventory-form-heading">
@@ -650,7 +630,6 @@ function AdminInventory() {
                 </div>
             )}
 
-            {/* Inventory Table */}
             <div className="admin-inventory-table-card">
                 <div className="admin-inventory-table-heading">
                     <div>
@@ -671,7 +650,6 @@ function AdminInventory() {
                     </button>
                 </div>
 
-                {/* Search and Filters */}
                 <div className="admin-inventory-toolbar">
                     <div className="admin-inventory-search">
                         <Search size={18} />

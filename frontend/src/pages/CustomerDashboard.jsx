@@ -17,7 +17,6 @@ import {
 import API from "../services/api";
 import "../styles/CustomerDashboard.css";
 
-// Customer dashboard component
 function CustomerDashboard() {
   const navigate = useNavigate();
 
@@ -25,7 +24,6 @@ function CustomerDashboard() {
   const [address, setAddress] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Load customer details and saved address
   useEffect(() => {
     try {
       const savedUser = JSON.parse(localStorage.getItem("user") || "null");
@@ -55,7 +53,6 @@ function CustomerDashboard() {
     fetchAddress();
   }, [navigate]);
 
-  // Logout customer
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -75,7 +72,6 @@ function CustomerDashboard() {
 
   return (
     <div className="customer-dashboard">
-      {/* Dashboard Navigation */}
       <nav className="dashboard-navbar">
         <Link to="/" className="dashboard-logo">
           <HeartPulse size={29} />
@@ -83,7 +79,6 @@ function CustomerDashboard() {
         </Link>
 
         <div className="dashboard-nav-actions">
-          {/* Home Button */}
           <Link to="/" className="dashboard-home-link">
             <Home size={17} />
             Home
@@ -107,7 +102,6 @@ function CustomerDashboard() {
         </div>
       </nav>
 
-      {/* Welcome Section */}
       <section className="dashboard-welcome">
         <div>
           <span className="dashboard-eyebrow">CUSTOMER ACCOUNT</span>
@@ -122,9 +116,7 @@ function CustomerDashboard() {
         </div>
       </section>
 
-      {/* Dashboard Content */}
       <div className="dashboard-content">
-        {/* Account Information */}
         <section className="dashboard-card">
           <div className="dashboard-card-heading">
             <User size={22} />
@@ -156,7 +148,6 @@ function CustomerDashboard() {
           <div className="dashboard-role">Customer Account</div>
         </section>
 
-        {/* Saved Delivery Address */}
         <section className="dashboard-card">
           <div className="dashboard-card-heading">
             <MapPin size={22} />
@@ -190,7 +181,6 @@ function CustomerDashboard() {
         </section>
       </div>
 
-      {/* Quick Actions */}
       <section className="dashboard-quick-section">
         <h2>Quick Actions</h2>
 
@@ -241,7 +231,6 @@ function CustomerDashboard() {
         </div>
       </section>
 
-      {/* Dashboard Footer */}
       <footer className="dashboard-footer">
         © 2026 MediCare. Your Health, Our Priority.
       </footer>

@@ -1,7 +1,6 @@
 
 const Medicine = require("../models/Medicine");
 
-// Check available non-expired stock
 const checkMedicineStock = async (medicineId, requestedQuantity, session) => {
     if (!Number.isInteger(requestedQuantity) || requestedQuantity < 1) {
         throw new Error("Invalid medicine quantity");
@@ -33,7 +32,6 @@ const checkMedicineStock = async (medicineId, requestedQuantity, session) => {
     return medicine;
 };
 
-// Deduct stock using FEFO and record batch allocations
 const deductMedicineStock = async (medicineId, requestedQuantity, session) => {
     const medicine = await checkMedicineStock(
         medicineId,
@@ -87,7 +85,6 @@ const deductMedicineStock = async (medicineId, requestedQuantity, session) => {
     return allocations;
 };
 
-// Restore stock to the original batches
 const restoreMedicineStock = async (medicineId, allocations, session) => {
     if (!Array.isArray(allocations) || allocations.length === 0) {
         throw new Error("Batch allocations not found");

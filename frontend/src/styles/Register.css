@@ -1,7 +1,4 @@
 
-/* ========================================
-   1. REGISTRATION PAGE
-======================================== */
 
 .register-page {
     min-height: 100vh;
@@ -12,10 +9,6 @@
     padding: 30px 20px;
     box-sizing: border-box;
 }
-
-/* ========================================
-   2. REGISTRATION CARD
-======================================== */
 
 .register-card {
     width: 100%;
@@ -28,10 +21,6 @@
     box-sizing: border-box;
 }
 
-/* ========================================
-   3. LOGO
-======================================== */
-
 .register-logo {
     display: flex;
     align-items: center;
@@ -43,10 +32,6 @@
     font-weight: 700;
     margin-bottom: 25px;
 }
-
-/* ========================================
-   4. HEADING
-======================================== */
 
 .register-card h2 {
     text-align: center;
@@ -62,10 +47,6 @@
     margin-bottom: 25px;
 }
 
-/* ========================================
-   5. INPUT GROUPS
-======================================== */
-
 .register-input-group {
     margin-bottom: 17px;
 }
@@ -77,10 +58,6 @@
     color: #173d35;
     margin-bottom: 8px;
 }
-
-/* ========================================
-   6. INPUT FIELDS
-======================================== */
 
 .register-input {
     display: flex;
@@ -114,10 +91,6 @@
     color: #82958d;
 }
 
-/* ========================================
-   7. PASSWORD VISIBILITY BUTTON
-======================================== */
-
 .register-password-toggle {
     display: flex;
     align-items: center;
@@ -131,10 +104,6 @@
 .register-password-toggle:hover {
     color: #064e3b;
 }
-
-/* ========================================
-   8. REGISTER BUTTON
-======================================== */
 
 .register-submit-btn {
     width: 100%;
@@ -159,10 +128,6 @@
     cursor: not-allowed;
 }
 
-/* ========================================
-   9. LOGIN LINK
-======================================== */
-
 .register-login-link {
     text-align: center;
     font-size: 14px;
@@ -181,10 +146,6 @@
     text-decoration: underline;
 }
 
-/* ========================================
-   10. BACK TO HOME
-======================================== */
-
 .register-back-home {
     display: block;
     text-align: center;
@@ -197,10 +158,6 @@
 .register-back-home:hover {
     color: #f97316;
 }
-
-/* ========================================
-   11. MOBILE RESPONSIVENESS
-======================================== */
 
 @media (max-width: 480px) {
     .register-card {

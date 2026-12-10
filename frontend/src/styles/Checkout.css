@@ -1,7 +1,4 @@
 
-/* =========================================
-   1. CHECKOUT PAGE LAYOUT
-========================================= */
 
 .checkout-page {
     width: 100%;
@@ -11,10 +8,6 @@
     color: #173d35;
     font-family: Arial, sans-serif;
 }
-
-/* =========================================
-   2. PAGE HEADER AND NAVIGATION
-========================================= */
 
 .checkout-header {
     text-align: center;
@@ -52,10 +45,6 @@
     color: #526b63;
 }
 
-/* =========================================
-   3. CHECKOUT MAIN LAYOUT
-========================================= */
-
 .checkout-layout {
     max-width: 1250px;
     margin: 0 auto;
@@ -70,10 +59,6 @@
     flex-direction: column;
     gap: 22px;
 }
-
-/* =========================================
-   4. CHECKOUT CARDS
-========================================= */
 
 .checkout-card,
 .checkout-summary {
@@ -105,10 +90,6 @@
     font-size: 13px;
 }
 
-/* =========================================
-   5. CUSTOMER PROFILE
-========================================= */
-
 .checkout-profile {
     display: flex;
     flex-direction: column;
@@ -129,10 +110,6 @@
     color: #526b63;
     font-size: 13px;
 }
-
-/* =========================================
-   6. DELIVERY ADDRESS FORM
-========================================= */
 
 .checkout-form-grid {
     display: grid;
@@ -187,10 +164,6 @@
     min-height: 85px;
 }
 
-/* =========================================
-   7. PRESCRIPTION UPLOAD
-========================================= */
-
 .prescription-upload {
     min-height: 145px;
     border: 2px dashed #0f766e;
@@ -222,10 +195,6 @@
     color: #526b63;
     font-size: 12px;
 }
-
-/* =========================================
-   8. ORDER SUMMARY
-========================================= */
 
 .checkout-summary {
     position: sticky;
@@ -302,10 +271,6 @@
     color: #008f68;
 }
 
-/* =========================================
-   9. CHECKOUT BUTTONS AND MESSAGES
-========================================= */
-
 .checkout-place-order,
 .checkout-primary-btn {
     width: 100%;
@@ -362,10 +327,6 @@
     margin: 15px 0;
 }
 
-/* =========================================
-   10. EMPTY CART
-========================================= */
-
 .checkout-empty {
     max-width: 450px;
     margin: 90px auto;
@@ -392,10 +353,6 @@
     font-size: 14px;
     margin-bottom: 25px;
 }
-
-/* =========================================
-   11. ORDER CONFIRMATION
-========================================= */
 
 .checkout-success {
     max-width: 600px;
@@ -462,10 +419,6 @@
     margin-bottom: 20px;
     line-height: 1.6;
 }
-
-/* =========================================
-   12. RESPONSIVE LAYOUT
-========================================= */
 
 @media (max-width: 850px) {
     .checkout-layout {

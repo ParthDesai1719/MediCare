@@ -8,7 +8,6 @@ import { CartProvider } from "./context/CartContext";
 
 import "./index.css";
 
-// Render the React application
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
         <BrowserRouter>

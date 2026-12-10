@@ -38,7 +38,6 @@ function AdminPharmacists() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    // Fetch pharmacist accounts
     const fetchPharmacists = async () => {
         try {
             setLoading(true);
@@ -68,7 +67,6 @@ function AdminPharmacists() {
         fetchPharmacists();
     }, []);
 
-    // Handle form inputs
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -78,7 +76,6 @@ function AdminPharmacists() {
         }));
     };
 
-    // Open create form
     const openForm = () => {
         setForm(initialForm);
         setError("");
@@ -87,7 +84,6 @@ function AdminPharmacists() {
         setShowForm(true);
     };
 
-    // Close form
     const closeForm = () => {
         setShowForm(false);
         setForm(initialForm);
@@ -95,7 +91,6 @@ function AdminPharmacists() {
         setError("");
     };
 
-    // Create pharmacist account
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -143,7 +138,6 @@ function AdminPharmacists() {
         }
     };
 
-    // Search pharmacists
     const filteredPharmacists = useMemo(() => {
         return pharmacists.filter((pharmacist) =>
             `${pharmacist.name} ${pharmacist.email}`
@@ -152,7 +146,6 @@ function AdminPharmacists() {
         );
     }, [pharmacists, search]);
 
-    // Copy email
     const copyEmail = async (email) => {
         try {
             await navigator.clipboard.writeText(email);
@@ -162,7 +155,6 @@ function AdminPharmacists() {
         }
     };
 
-    // Format account creation date
     const formatDate = (date) => {
         if (!date) return "—";
 
@@ -176,7 +168,6 @@ function AdminPharmacists() {
     return (
         <div className="admin-pharmacists">
 
-            {/* Heading */}
             <div className="admin-pharmacists-heading">
                 <div>
                     <h1>Pharmacist Management</h1>
@@ -195,7 +186,6 @@ function AdminPharmacists() {
                 </button>
             </div>
 
-            {/* Notifications */}
             {success && (
                 <div className="admin-pharmacist-success">
                     <CheckCircle size={17} />
@@ -210,7 +200,6 @@ function AdminPharmacists() {
                 </div>
             )}
 
-            {/* Statistics */}
             <div className="admin-pharmacist-stats">
 
                 <div className="admin-pharmacist-stat-card">
@@ -239,7 +228,6 @@ function AdminPharmacists() {
 
             </div>
 
-            {/* Create Pharmacist Form */}
             {showForm && (
                 <div className="admin-pharmacist-form-card">
 
@@ -384,7 +372,6 @@ function AdminPharmacists() {
                 </div>
             )}
 
-            {/* Pharmacist List */}
             <div className="admin-pharmacist-list-card">
 
                 <div className="admin-pharmacist-list-heading">
@@ -406,7 +393,6 @@ function AdminPharmacists() {
                     </button>
                 </div>
 
-                {/* Search */}
                 <div className="admin-pharmacist-toolbar">
 
                     <div className="admin-pharmacist-search">
@@ -422,7 +408,6 @@ function AdminPharmacists() {
 
                 </div>
 
-                {/* Pharmacist Table */}
                 <div className="admin-pharmacist-table-wrapper">
 
                     <table className="admin-pharmacist-table">

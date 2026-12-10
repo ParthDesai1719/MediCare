@@ -1,7 +1,4 @@
 
-/* =========================================
-   1. DASHBOARD PAGE
-========================================= */
 
 .customer-dashboard {
     min-height: 100vh;
@@ -10,10 +7,6 @@
     color: #173d35;
     font-family: Arial, sans-serif;
 }
-
-/* =========================================
-   2. DASHBOARD NAVBAR
-========================================= */
 
 .dashboard-navbar {
     min-height: 78px;
@@ -57,10 +50,6 @@
     color: #064e3b;
 }
 
-/* =========================================
-   3. CUSTOMER LOGOUT BUTTON
-========================================= */
-
 .dashboard-navbar .dashboard-nav-actions .dashboard-logout {
     display: inline-flex;
     align-items: center;
@@ -91,10 +80,6 @@
 .dashboard-navbar .dashboard-nav-actions .dashboard-logout svg {
     flex-shrink: 0;
 }
-
-/* =========================================
-   4. WELCOME SECTION
-========================================= */
 
 .dashboard-welcome {
     margin: 35px 0 28px;
@@ -139,10 +124,6 @@
     color: #064e3b;
 }
 
-/* =========================================
-   5. DASHBOARD CONTENT
-========================================= */
-
 .dashboard-content {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -169,10 +150,6 @@
     color: #173d35;
     font-size: 18px;
 }
-
-/* =========================================
-   6. ACCOUNT INFORMATION
-========================================= */
 
 .dashboard-info-row {
     display: flex;
@@ -221,10 +198,6 @@
     font-weight: 600;
 }
 
-/* =========================================
-   7. SAVED ADDRESS
-========================================= */
-
 .dashboard-address {
     padding: 16px;
     margin-bottom: 17px;
@@ -272,10 +245,6 @@
 .dashboard-text-link:hover {
     color: #f97316;
 }
-
-/* =========================================
-   8. QUICK ACTIONS
-========================================= */
 
 .dashboard-quick-section {
     margin-top: 35px;
@@ -348,10 +317,6 @@
     color: #008f68;
 }
 
-/* =========================================
-   9. DASHBOARD FOOTER
-========================================= */
-
 .dashboard-footer {
     padding: 35px 0 25px;
     margin-top: 25px;
@@ -360,10 +325,6 @@
     color: #82958d;
     font-size: 12px;
 }
-
-/* =========================================
-   10. LOADING STATE
-========================================= */
 
 .customer-dashboard-loading {
     min-height: 100vh;
@@ -376,10 +337,6 @@
     font-weight: 600;
 }
 
-/* =========================================
-   11. TABLET RESPONSIVENESS
-========================================= */
-
 @media (max-width: 850px) {
     .dashboard-content {
         grid-template-columns: 1fr;
@@ -389,10 +346,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
-
-/* =========================================
-   12. MOBILE RESPONSIVENESS
-========================================= */
 
 @media (max-width: 550px) {
     .customer-dashboard {
@@ -450,10 +403,6 @@
         grid-template-columns: 1fr;
     }
 }
-
-/* =========================================
-   13. HOME BUTTON
-========================================= */
 
 .dashboard-home-link {
     display: inline-flex;

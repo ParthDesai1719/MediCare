@@ -12,13 +12,11 @@ import CustomerDashboard from "./pages/CustomerDashboard";
 import OrderHistory from "./pages/OrderHistory";
 import OrderDetails from "./pages/OrderDetails";
 
-// Pharmacist components
 import PharmacistLayout from "./components/pharmacist/PharmacistLayout";
 import PharmacistDashboard from "./pages/pharmacist/PharmacistDashboard";
 import PharmacistPrescriptions from "./pages/pharmacist/PharmacistPrescriptions";
 import PharmacistOrders from "./pages/pharmacist/PharmacistOrders";
 
-// Admin components
 import AdminLayout from "./components/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminUsers from "./pages/admin/AdminUsers";
@@ -29,7 +27,6 @@ import AdminPharmacists from "./pages/admin/AdminPharmacists";
 
 import "./styles/App.css";
 
-// Customer protected route
 function CustomerRoute({ children }) {
     const location = useLocation();
     const token = localStorage.getItem("token");
@@ -53,7 +50,6 @@ function CustomerRoute({ children }) {
     return children;
 }
 
-// Pharmacist protected route
 function PharmacistRoute({ children }) {
     const location = useLocation();
     const token = localStorage.getItem("token");
@@ -77,7 +73,6 @@ function PharmacistRoute({ children }) {
     return children;
 }
 
-// Admin protected route
 function AdminRoute({ children }) {
     const location = useLocation();
     const token = localStorage.getItem("token");
@@ -101,7 +96,6 @@ function AdminRoute({ children }) {
     return children;
 }
 
-// Main application
 function App() {
     return (
         <Routes>
@@ -110,7 +104,6 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/medicines" element={<Medicines />} />
 
-            {/* Customer routes */}
             <Route
                 path="/customer-dashboard"
                 element={<CustomerRoute><CustomerDashboard /></CustomerRoute>}
@@ -136,7 +129,6 @@ function App() {
                 element={<CustomerRoute><OrderDetails /></CustomerRoute>}
             />
 
-            {/* Pharmacist routes */}
             <Route
                 path="/pharmacist"
                 element={
@@ -154,7 +146,6 @@ function App() {
                 <Route path="orders" element={<PharmacistOrders />} />
             </Route>
 
-            {/* Admin routes */}
             <Route
                 path="/admin"
                 element={

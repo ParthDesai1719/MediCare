@@ -1,7 +1,4 @@
 
-/* ========================================
-   1. LOGIN PAGE
-======================================== */
 
 .login-page {
     min-height: 100vh;
@@ -14,10 +11,6 @@
     font-family: Arial, sans-serif;
 }
 
-/* ========================================
-   2. LOGIN CARD
-======================================== */
-
 .login-card {
     width: 100%;
     max-width: 430px;
@@ -28,10 +21,6 @@
     box-shadow: 0 8px 30px rgba(6, 78, 59, 0.09);
     box-sizing: border-box;
 }
-
-/* ========================================
-   3. LOGO
-======================================== */
 
 .login-logo {
     display: flex;
@@ -44,10 +33,6 @@
     font-weight: 700;
     margin-bottom: 30px;
 }
-
-/* ========================================
-   4. LOGIN HEADING
-======================================== */
 
 .login-card h2 {
     text-align: center;
@@ -63,10 +48,6 @@
     margin-bottom: 30px;
 }
 
-/* ========================================
-   5. INPUT GROUPS
-======================================== */
-
 .login-input-group {
     margin-bottom: 20px;
 }
@@ -78,10 +59,6 @@
     color: #173d35;
     margin-bottom: 8px;
 }
-
-/* ========================================
-   6. INPUT FIELDS
-======================================== */
 
 .login-input {
     display: flex;
@@ -115,10 +92,6 @@
     color: #82958d;
 }
 
-/* ========================================
-   7. SHOW / HIDE PASSWORD
-======================================== */
-
 .password-toggle {
     display: flex;
     align-items: center;
@@ -132,10 +105,6 @@
 .password-toggle:hover {
     color: #064e3b;
 }
-
-/* ========================================
-   8. LOGIN BUTTON
-======================================== */
 
 .login-submit-btn {
     width: 100%;
@@ -155,10 +124,6 @@
     background: #0f766e;
 }
 
-/* ========================================
-   9. REGISTER LINK
-======================================== */
-
 .register-link {
     text-align: center;
     font-size: 14px;
@@ -177,10 +142,6 @@
     text-decoration: underline;
 }
 
-/* ========================================
-   10. BACK TO HOME
-======================================== */
-
 .back-home {
     display: block;
     text-align: center;
@@ -194,10 +155,6 @@
     color: #f97316;
 }
 
-/* ========================================
-   11. MOBILE RESPONSIVENESS
-======================================== */
-
 @media (max-width: 480px) {
     .login-card {
         padding: 28px 22px;
@@ -208,10 +165,6 @@
     }
 }
 
-/* ========================================
-   12. LOGIN ERROR MESSAGE
-======================================== */
-
 .login-error {
     color: #c24136;
     background: #fff0ed;
@@ -221,10 +174,6 @@
     font-size: 13px;
     margin-bottom: 15px;
 }
-
-/* ========================================
-   13. DISABLED LOGIN BUTTON
-======================================== */
 
 .login-submit-btn:disabled {
     background: #82958d;

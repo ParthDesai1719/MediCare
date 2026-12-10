@@ -9,10 +9,8 @@ const {
     deductMedicineStock
 } = require("./stockHelper");
 
-// Stock reservation duration: 30 minutes
 const STOCK_RESERVATION_DURATION = 30 * 60 * 1000;
 
-// Get orders waiting for prescription verification
 const getPendingPrescriptions = async (req, res) => {
     try {
         const orders = await Order.find({
@@ -35,7 +33,6 @@ const getPendingPrescriptions = async (req, res) => {
     }
 };
 
-// Approve or reject prescription
 const reviewPrescription = async (req, res) => {
     const session = await mongoose.startSession();
 
@@ -78,7 +75,6 @@ const reviewPrescription = async (req, res) => {
                     throw new Error("STOCK_ALREADY_DEDUCTED");
                 }
 
-                // Deduct stock using FEFO batch allocation
                 for (const item of order.items) {
                     const allocations = await deductMedicineStock(
                         item.medicine,
@@ -89,10 +85,8 @@ const reviewPrescription = async (req, res) => {
                     item.batchAllocations = allocations;
                 }
 
-                // Mark stock as deducted
                 order.stockDeducted = true;
 
-                // Start the 30-minute reservation after approval
                 const reservationStart = new Date();
 
                 const reservationExpiry = new Date(
@@ -103,7 +97,6 @@ const reviewPrescription = async (req, res) => {
                 order.stockReservedAt = reservationStart;
                 order.stockReservationExpiresAt = reservationExpiry;
 
-                // Approved order waits for payment
                 order.orderStatus = "pending_payment";
             }
 
@@ -166,7 +159,6 @@ const reviewPrescription = async (req, res) => {
     }
 };
 
-// View a prescription file securely
 const viewPrescription = async (req, res) => {
     try {
         const order = await Order.findById(req.params.id);
@@ -224,7 +216,6 @@ const viewPrescription = async (req, res) => {
     }
 };
 
-// Get pharmacist dashboard statistics
 const getDashboardStats = async (req, res) => {
     try {
         const [
@@ -277,7 +268,6 @@ const getDashboardStats = async (req, res) => {
     }
 };
 
-// Get all orders with customer and medicine information
 const getAllOrders = async (req, res) => {
     try {
         const orders = await Order.find()
@@ -301,7 +291,6 @@ const getAllOrders = async (req, res) => {
     }
 };
 
-// Update order status with enforced transitions
 const updateOrderStatus = async (req, res) => {
     try {
         const { status } = req.body;
@@ -359,7 +348,6 @@ const updateOrderStatus = async (req, res) => {
             });
         }
 
-        // Conditional update prevents stale or simultaneous updates
         const updatedOrder = await Order.findOneAndUpdate(
             {
                 _id: id,
@@ -402,7 +390,6 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
-// Export controller functions
 module.exports = {
     getPendingPrescriptions,
     reviewPrescription,

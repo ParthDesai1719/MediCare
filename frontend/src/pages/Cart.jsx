@@ -13,7 +13,6 @@ import {
 import { useCart } from "../context/CartContext";
 import "../styles/Cart.css";
 
-// Cart page component
 function Cart() {
     const {
         cartItems,
@@ -25,7 +24,6 @@ function Cart() {
         cartTotal
     } = useCart();
 
-    // Clear the entire cart
     const handleClearCart = () => {
         if (window.confirm("Are you sure you want to remove all items?")) {
             clearCart();
@@ -35,7 +33,6 @@ function Cart() {
     return (
         <div className="cart-page">
 
-            {/* Page Heading */}
             <div className="cart-header">
                 <h1>Shopping Cart</h1>
                 <p>Review your medicines before checkout.</p>
@@ -43,7 +40,6 @@ function Cart() {
 
             <div className="cart-container">
 
-                {/* Cart Items Section */}
                 <div className="cart-items-section">
 
                     <div className="cart-section-heading">
@@ -105,7 +101,6 @@ function Cart() {
                                         )}
                                     </div>
 
-                                    {/* Quantity Controls */}
                                     <div className="cart-quantity">
 
                                         <button
@@ -128,12 +123,10 @@ function Cart() {
 
                                     </div>
 
-                                    {/* Item Subtotal */}
                                     <div className="cart-item-subtotal">
                                         ₹{(item.price * item.quantity).toFixed(2)}
                                     </div>
 
-                                    {/* Remove Individual Item */}
                                     <button
                                         type="button"
                                         className="remove-cart-item"
@@ -151,7 +144,6 @@ function Cart() {
 
                 </div>
 
-                {/* Order Summary */}
                 <div className="cart-summary">
 
                     <h2>Order Summary</h2>
@@ -199,7 +191,6 @@ function Cart() {
 
             </div>
 
-            {/* Continue Shopping */}
             <Link to="/medicines" className="back-to-medicines">
                 <ArrowLeft size={17} />
                 Continue Shopping

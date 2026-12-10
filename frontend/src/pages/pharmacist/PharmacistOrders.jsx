@@ -22,7 +22,6 @@ function PharmacistOrders() {
 
             setOrders(response.data.orders || []);
 
-            // Keep the selected order synchronized with refreshed data
             setSelectedOrder((current) => {
                 if (!current) return null;
 
@@ -161,7 +160,6 @@ function PharmacistOrders() {
     return (
         <div className="pharmacist-orders">
 
-            {/* Heading */}
             <div className="orders-page-heading">
                 <div>
                     <h1>Order Management</h1>
@@ -179,7 +177,6 @@ function PharmacistOrders() {
                 </button>
             </div>
 
-            {/* Statistics */}
             <div className="orders-stats-grid">
 
                 <div className="orders-stat-card">
@@ -209,7 +206,6 @@ function PharmacistOrders() {
 
             </div>
 
-            {/* Filters */}
             <div className="orders-filter-panel">
 
                 <div className="orders-search">
@@ -256,7 +252,6 @@ function PharmacistOrders() {
                 </div>
             )}
 
-            {/* Orders Table */}
             <div className="orders-table-card">
 
                 <div className="orders-table-heading">
@@ -383,7 +378,6 @@ function PharmacistOrders() {
 
             </div>
 
-            {/* Order Details Modal */}
             {selectedOrder && (
                 <div
                     className="order-modal-overlay"
@@ -410,7 +404,6 @@ function PharmacistOrders() {
                             </button>
                         </div>
 
-                        {/* Customer */}
                         <section className="order-modal-section">
                             <h3>Customer Information</h3>
 
@@ -425,7 +418,6 @@ function PharmacistOrders() {
                             </p>
                         </section>
 
-                        {/* Address */}
                         <section className="order-modal-section">
                             <h3>Delivery Address</h3>
 
@@ -445,7 +437,6 @@ function PharmacistOrders() {
                             </p>
                         </section>
 
-                        {/* Medicines */}
                         <section className="order-modal-section">
                             <h3>Ordered Medicines</h3>
 
@@ -502,7 +493,6 @@ function PharmacistOrders() {
                             </div>
                         </section>
 
-                        {/* Prescription */}
                         {selectedOrder.prescription?.status !== "not_required" && (
                             <section className="order-modal-section">
                                 <h3>Prescription Information</h3>
@@ -521,7 +511,6 @@ function PharmacistOrders() {
                             </section>
                         )}
 
-                        {/* Payment and Order Status */}
                         <section className="order-modal-section">
                             <h3>Order Information</h3>
 
@@ -541,7 +530,6 @@ function PharmacistOrders() {
                             </p>
                         </section>
 
-                        {/* Modal Footer */}
                         <div className="order-modal-footer">
                             {getNextStatus(selectedOrder.orderStatus) &&
                                 selectedOrder.paymentStatus === "paid" && (

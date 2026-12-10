@@ -3,26 +3,22 @@ const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// Register a new customer
 const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        // Check whether all fields are entered
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Please fill all fields"
             });
         }
 
-        // Check password length
         if (password.length < 6) {
             return res.status(400).json({
                 message: "Password must be at least 6 characters"
             });
         }
 
-        // Check if user already exists
         const existingUser = await User.findOne({
             email: email.toLowerCase().trim()
         });
@@ -33,10 +29,8 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Encrypt password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create new user
         const newUser = new User({
             name: name,
             email: email,
@@ -44,10 +38,8 @@ const registerUser = async (req, res) => {
             role: "customer"
         });
 
-        // Save user in database
         await newUser.save();
 
-        // Generate JWT token
         const token = jwt.sign(
             { id: newUser._id },
             process.env.JWT_SECRET,
@@ -74,32 +66,26 @@ const registerUser = async (req, res) => {
     }
 };
 
-
-// Login existing customer
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Check whether fields are entered
         if (!email || !password) {
             return res.status(400).json({
                 message: "Please enter email and password"
             });
         }
 
-        // Find user by email
         const user = await User.findOne({
             email: email.toLowerCase().trim()
         });
 
-        // Check whether user exists
         if (!user) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });
         }
 
-        // Compare entered password with stored password
         const isPasswordCorrect = await bcrypt.compare(
             password,
             user.password
@@ -111,14 +97,12 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Generate JWT token
         const token = jwt.sign(
             { id: user._id },
             process.env.JWT_SECRET,
             { expiresIn: "7d" }
         );
 
-        // Send successful login response
         res.status(200).json({
             message: "Login successful",
             token: token,
@@ -139,27 +123,22 @@ const loginUser = async (req, res) => {
     }
 };
 
-
-// Create a new pharmacist account
 const createPharmacist = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        // Check required fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Please fill all fields"
             });
         }
 
-        // Check password length
         if (password.length < 6) {
             return res.status(400).json({
                 message: "Password must be at least 6 characters"
             });
         }
 
-        // Check whether email already exists
         const existingUser = await User.findOne({
             email: email.toLowerCase().trim()
         });
@@ -170,10 +149,8 @@ const createPharmacist = async (req, res) => {
             });
         }
 
-        // Encrypt password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Create pharmacist
         const pharmacist = new User({
             name: name.trim(),
             email: email.toLowerCase().trim(),
@@ -200,8 +177,6 @@ const createPharmacist = async (req, res) => {
     }
 };
 
-
-// Get customer's saved delivery address
 const getSavedAddress = async (req, res) => {
     try {
         if (req.user.role !== "customer") {
@@ -233,8 +208,6 @@ const getSavedAddress = async (req, res) => {
     }
 };
 
-
-// Save or update customer's delivery address
 const saveAddress = async (req, res) => {
     try {
         if (req.user.role !== "customer") {
@@ -245,21 +218,18 @@ const saveAddress = async (req, res) => {
 
         const { phone, addressLine, city, state, pincode } = req.body;
 
-        // Validate required fields
         if (!phone || !addressLine || !city || !state || !pincode) {
             return res.status(400).json({
                 message: "Please fill all delivery address fields"
             });
         }
 
-        // Validate Indian mobile number
         if (!/^[6-9]\d{9}$/.test(phone.trim())) {
             return res.status(400).json({
                 message: "Please enter a valid 10-digit mobile number"
             });
         }
 
-        // Validate Indian PIN code
         if (!/^[1-9]\d{5}$/.test(pincode.trim())) {
             return res.status(400).json({
                 message: "Please enter a valid 6-digit PIN code"
@@ -274,7 +244,6 @@ const saveAddress = async (req, res) => {
             });
         }
 
-        // Update reusable saved address
         user.savedAddress = {
             phone: phone.trim(),
             addressLine: addressLine.trim(),
@@ -300,8 +269,6 @@ const saveAddress = async (req, res) => {
     }
 };
 
-
-// Export controllers
 module.exports = {
     registerUser,
     loginUser,

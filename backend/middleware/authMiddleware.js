@@ -2,12 +2,10 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// Check whether user is logged in
 const protect = async (req, res, next) => {
     try {
         let token;
 
-        // Get token from request header
         if (
             req.headers.authorization &&
             req.headers.authorization.startsWith("Bearer")
@@ -15,17 +13,14 @@ const protect = async (req, res, next) => {
             token = req.headers.authorization.split(" ")[1];
         }
 
-        // Check whether token exists
         if (!token) {
             return res.status(401).json({
                 message: "Not authorized, no token provided"
             });
         }
 
-        // Verify token
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Find user in database
         req.user = await User.findById(decoded.id).select("-password");
 
         if (!req.user) {
@@ -34,7 +29,6 @@ const protect = async (req, res, next) => {
             });
         }
 
-        // Continue to next function
         next();
 
     } catch (error) {
@@ -44,7 +38,6 @@ const protect = async (req, res, next) => {
     }
 };
 
-// Allow only admin
 const adminOnly = (req, res, next) => {
     if (req.user && req.user.role === "admin") {
         next();
@@ -55,7 +48,6 @@ const adminOnly = (req, res, next) => {
     }
 };
 
-// Allow only pharmacist
 const pharmacistOnly = (req, res, next) => {
     if (req.user && req.user.role === "pharmacist") {
         next();
@@ -66,7 +58,6 @@ const pharmacistOnly = (req, res, next) => {
     }
 };
 
-// Export middleware functions
 module.exports = {
     protect,
     adminOnly,

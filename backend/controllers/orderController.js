@@ -10,10 +10,8 @@ const {
     deductMedicineStock
 } = require("./stockHelper");
 
-// Stock reservation duration: 30 minutes
 const STOCK_RESERVATION_DURATION = 30 * 60 * 1000;
 
-// Create a new order
 const createOrder = async (req, res) => {
     const session = await mongoose.startSession();
 
@@ -22,7 +20,6 @@ const createOrder = async (req, res) => {
 
         await session.withTransaction(async () => {
 
-            // Support both JSON and multipart FormData requests
             let items = req.body.items;
 
             if (typeof items === "string") {
@@ -37,7 +34,6 @@ const createOrder = async (req, res) => {
                 throw new Error("Please add medicines to your order");
             }
 
-            // Retrieve customer's saved delivery address
             const customer = await User.findById(req.user._id)
                 .session(session);
 
@@ -47,7 +43,6 @@ const createOrder = async (req, res) => {
 
             const savedAddress = customer.savedAddress;
 
-            // Validate saved address
             if (
                 !savedAddress ||
                 !savedAddress.phone ||
@@ -61,7 +56,6 @@ const createOrder = async (req, res) => {
                 );
             }
 
-            // Create an independent address snapshot for this order
             const deliveryAddress = {
                 phone: savedAddress.phone,
                 addressLine: savedAddress.addressLine,
@@ -70,7 +64,6 @@ const createOrder = async (req, res) => {
                 pincode: savedAddress.pincode
             };
 
-            // Combine duplicate medicine entries
             const combinedItems = {};
 
             for (const item of items) {
@@ -92,7 +85,6 @@ const createOrder = async (req, res) => {
             let requiresPrescription = false;
             const orderItems = [];
 
-            // Check medicine details and stock
             for (const medicineId of Object.keys(combinedItems)) {
 
                 const medicine = await Medicine.findById(medicineId)
@@ -137,13 +129,10 @@ const createOrder = async (req, res) => {
                 });
             }
 
-            // Check prescription upload
             if (requiresPrescription && !req.file) {
                 throw new Error("Prescription is required for this order");
             }
 
-            // Reserve stock for non-prescription orders
-            // Prescription orders wait for pharmacist approval
             if (!requiresPrescription) {
                 for (const item of orderItems) {
                     const allocations = await deductMedicineStock(
@@ -156,7 +145,6 @@ const createOrder = async (req, res) => {
                 }
             }
 
-            // Start reservation timer only after stock deduction
             const reservationStart = !requiresPrescription
                 ? new Date()
                 : null;
@@ -168,12 +156,10 @@ const createOrder = async (req, res) => {
                 )
                 : null;
 
-            // Create order
             const order = new Order({
                 customer: req.user._id,
                 items: orderItems,
 
-                // Save delivery address snapshot
                 deliveryAddress,
 
                 prescription: {
@@ -185,7 +171,6 @@ const createOrder = async (req, res) => {
 
                 totalAmount,
 
-                // Unpaid orders must never enter processing
                 orderStatus: requiresPrescription
                     ? "pending_verification"
                     : "pending_payment",
@@ -194,7 +179,6 @@ const createOrder = async (req, res) => {
 
                 stockDeducted: !requiresPrescription,
 
-                // 30-minute stock reservation
                 stockReservedAt: reservationStart,
                 stockReservationExpiresAt: reservationExpiry
             });
@@ -215,7 +199,6 @@ const createOrder = async (req, res) => {
     } catch (error) {
         console.error("Create Order Error:", error.message);
 
-        // Delete uploaded prescription if order creation fails
         if (req.file) {
             const filePath = path.join(
                 __dirname,
@@ -256,7 +239,6 @@ const createOrder = async (req, res) => {
     }
 };
 
-// Get all orders of the logged-in customer
 const getMyOrders = async (req, res) => {
     try {
         const orders = await Order.find({
@@ -278,7 +260,6 @@ const getMyOrders = async (req, res) => {
     }
 };
 
-// Get details of a particular customer order
 const getMyOrderById = async (req, res) => {
     try {
         const order = await Order.findOne({

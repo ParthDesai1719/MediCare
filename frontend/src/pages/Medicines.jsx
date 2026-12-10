@@ -15,7 +15,6 @@ import API from "../services/api";
 import { useCart } from "../context/CartContext";
 import "../styles/Medicines.css";
 
-// Medicine image component with fallback
 function MedicineImage({ image, name }) {
     const [imageFailed, setImageFailed] = useState(false);
 
@@ -39,7 +38,6 @@ function MedicineImage({ image, name }) {
     );
 }
 
-// Medicines page component
 function Medicines() {
     const [medicines, setMedicines] = useState([]);
     const [searchParams] = useSearchParams();
@@ -53,7 +51,6 @@ function Medicines() {
     const { addToCart } = useCart();
     const navigate = useNavigate();
 
-    // Check whether the user is a logged-in customer
     const token = localStorage.getItem("token");
 
     let user = null;
@@ -66,12 +63,10 @@ function Medicines() {
 
     const isCustomer = Boolean(token && user?.role === "customer");
 
-    // Sync search field when URL search parameter changes
     useEffect(() => {
         setSearch(query);
     }, [query]);
 
-    // Fetch medicines from backend
     useEffect(() => {
         const fetchMedicines = async () => {
             try {
@@ -88,7 +83,6 @@ function Medicines() {
         fetchMedicines();
     }, []);
 
-    // Calculate available stock from non-expired batches
     const getAvailableStock = (batches) => {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -104,12 +98,10 @@ function Medicines() {
         }, 0);
     };
 
-    // Filter medicines using search text
     const filteredMedicines = medicines.filter((medicine) =>
         medicine.name.toLowerCase().includes(search.trim().toLowerCase())
     );
 
-    // Handle medicine ordering
     const handleAddToCart = (medicine) => {
         if (!isCustomer) {
             navigate("/login");
@@ -130,7 +122,6 @@ function Medicines() {
                 </button>
             </div>
 
-            {/* Page Heading */}
             <div className="medicines-header">
                 <div>
                     <span className="medicines-tag">Our Products</span>
@@ -139,7 +130,6 @@ function Medicines() {
                 </div>
             </div>
 
-            {/* Search Bar */}
             <div className="medicine-search">
                 <Search size={21} />
 
@@ -151,14 +141,12 @@ function Medicines() {
                 />
             </div>
 
-            {/* Loading Message */}
             {loading && (
                 <p className="medicine-message">
                     Loading medicines...
                 </p>
             )}
 
-            {/* Error Message */}
             {!loading && error && (
                 <p className="medicine-error">
                     <AlertCircle size={18} />
@@ -166,7 +154,6 @@ function Medicines() {
                 </p>
             )}
 
-            {/* Medicine Cards */}
             {!loading && !error && (
                 <>
                     <div className="medicine-results">
@@ -206,7 +193,6 @@ function Medicines() {
                                         key={medicine._id}
                                     >
 
-                                        {/* Medicine Image */}
                                         <MedicineImage
                                             image={medicine.image}
                                             name={medicine.name}
@@ -244,7 +230,6 @@ function Medicines() {
                                                     : "Out of stock"}
                                             </p>
 
-                                            {/* Customer Ordering Button */}
                                             <button
                                                 className="medicine-cart-btn"
                                                 disabled={

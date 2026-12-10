@@ -6,16 +6,13 @@ const {
     restoreMedicineStock
 } = require("../controllers/stockHelper");
 
-// Check for expired reservations every 10 seconds
 const WORKER_INTERVAL = 10 * 1000;
 
 let workerInterval = null;
 let isRunning = false;
 
-// Process expired unpaid stock reservations
 const processExpiredReservations = async () => {
 
-    // Prevent overlapping executions in the same server process
     if (isRunning) {
         return;
     }
@@ -35,7 +32,6 @@ const processExpiredReservations = async () => {
 
                     const now = new Date();
 
-                    // Find one expired, unpaid reservation
                     const order = await Order.findOne({
                         orderStatus: "pending_payment",
                         paymentStatus: { $ne: "paid" },
@@ -48,12 +44,10 @@ const processExpiredReservations = async () => {
                         .sort({ stockReservationExpiresAt: 1 })
                         .session(session);
 
-                    // No more expired reservations
                     if (!order) {
                         return;
                     }
 
-                    // Restore stock to its original batches
                     for (const item of order.items) {
 
                         if (
@@ -72,11 +66,9 @@ const processExpiredReservations = async () => {
                         );
                     }
 
-                    // Mark order as cancelled after stock restoration
                     order.stockDeducted = false;
                     order.orderStatus = "cancelled";
 
-                    // Clear reservation timestamps
                     order.stockReservedAt = null;
                     order.stockReservationExpiresAt = null;
 
@@ -97,8 +89,6 @@ const processExpiredReservations = async () => {
                     error.message
                 );
 
-                // Stop this sweep if an order cannot be processed.
-                // It can be investigated and retried on the next interval.
                 break;
 
             } finally {
@@ -123,7 +113,6 @@ const processExpiredReservations = async () => {
     }
 };
 
-// Start the stock reservation worker
 const startStockReservationWorker = async () => {
 
     if (workerInterval) {
@@ -133,10 +122,8 @@ const startStockReservationWorker = async () => {
 
     console.log("Starting Stock Reservation Worker...");
 
-    // Process reservations that expired while the server was offline
     await processExpiredReservations();
 
-    // Continue checking every 10 seconds
     workerInterval = setInterval(() => {
         processExpiredReservations();
     }, WORKER_INTERVAL);

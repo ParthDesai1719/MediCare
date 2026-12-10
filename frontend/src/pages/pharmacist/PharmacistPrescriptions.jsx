@@ -12,7 +12,6 @@ function PharmacistPrescriptions() {
     const [reviewingId, setReviewingId] = useState(null);
     const [viewingId, setViewingId] = useState(null);
 
-    // Fetch pending prescriptions
     const fetchPrescriptions = async () => {
         try {
             setLoading(true);
@@ -38,7 +37,6 @@ function PharmacistPrescriptions() {
         fetchPrescriptions();
     }, []);
 
-    // View prescription securely
     const handleViewPrescription = async (orderId) => {
         try {
             setViewingId(orderId);
@@ -74,7 +72,6 @@ function PharmacistPrescriptions() {
         }
     };
 
-    // Approve or reject prescription
     const handleReview = async (orderId, status) => {
         if (
             status === "rejected" &&
@@ -140,7 +137,6 @@ function PharmacistPrescriptions() {
     return (
         <div className="pharmacist-prescriptions">
 
-            {/* Page Heading */}
             <div className="prescriptions-heading">
                 <div>
                     <h1>Prescription Requests</h1>
@@ -158,7 +154,6 @@ function PharmacistPrescriptions() {
                 </button>
             </div>
 
-            {/* Pending Summary */}
             <div className="prescriptions-summary">
                 <div>
                     <span>Pending Verification</span>
@@ -170,7 +165,6 @@ function PharmacistPrescriptions() {
                 </div>
             </div>
 
-            {/* Error Message */}
             {error && (
                 <div className="prescriptions-error">
                     <span>{error}</span>
@@ -181,14 +175,12 @@ function PharmacistPrescriptions() {
                 </div>
             )}
 
-            {/* Loading */}
             {loading ? (
                 <div className="prescriptions-message">
                     Loading prescription requests...
                 </div>
             ) : prescriptions.length === 0 ? (
 
-                /* Empty State */
                 <div className="prescriptions-empty">
                     <div className="prescriptions-empty-icon">
                         ✓
@@ -203,7 +195,6 @@ function PharmacistPrescriptions() {
 
             ) : (
 
-                /* Prescription Cards */
                 <div className="prescriptions-list">
 
                     {prescriptions.map((order) => (
@@ -228,7 +219,6 @@ function PharmacistPrescriptions() {
                                 </span>
                             </div>
 
-                            {/* Customer Details */}
                             <div className="prescription-customer">
                                 <strong>
                                     {order.customer?.name || "Unknown Customer"}
@@ -239,7 +229,6 @@ function PharmacistPrescriptions() {
                                 </span>
                             </div>
 
-                            {/* Order Information */}
                             <div className="prescription-details">
 
                                 <div>
@@ -265,7 +254,6 @@ function PharmacistPrescriptions() {
 
                             </div>
 
-                            {/* Action Buttons */}
                             <div className="prescription-actions">
 
                                 <button
@@ -305,7 +293,6 @@ function PharmacistPrescriptions() {
 
                             </div>
 
-                            {/* Rejection Form */}
                             {selectedPrescription === order._id && (
                                 <div className="prescription-reject-panel">
 

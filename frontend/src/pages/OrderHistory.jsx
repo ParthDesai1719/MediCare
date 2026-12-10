@@ -13,13 +13,11 @@ import {
 import API from "../services/api";
 import "../styles/OrderHistory.css";
 
-// Customer order history component
 function OrderHistory() {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Fetch customer's orders
     useEffect(() => {
         const fetchOrders = async () => {
             try {
@@ -38,7 +36,6 @@ function OrderHistory() {
         fetchOrders();
     }, []);
 
-    // Format date
     const formatDate = (date) => {
         if (!date) return "Date unavailable";
 
@@ -49,7 +46,6 @@ function OrderHistory() {
         });
     };
 
-    // Format status text
     const formatStatus = (status) => {
         return status
             ? status.replace(/_/g, " ")
@@ -60,7 +56,6 @@ function OrderHistory() {
     return (
         <div className="order-history-page">
 
-            {/* Navigation */}
             <nav className="order-history-navbar">
                 <Link to="/" className="order-history-logo">
                     <HeartPulse size={28} />
@@ -76,28 +71,24 @@ function OrderHistory() {
                 </Link>
             </nav>
 
-            {/* Page Heading */}
             <section className="order-history-heading">
                 <span>YOUR ACCOUNT</span>
                 <h1>My Orders</h1>
                 <p>View and track all your MediCare orders.</p>
             </section>
 
-            {/* Loading */}
             {loading && (
                 <div className="order-history-message">
                     Loading your orders...
                 </div>
             )}
 
-            {/* Error */}
             {!loading && error && (
                 <div className="order-history-error">
                     {error}
                 </div>
             )}
 
-            {/* Empty Orders */}
             {!loading && !error && orders.length === 0 && (
                 <div className="order-history-empty">
                     <ShoppingBag size={48} />
@@ -115,7 +106,6 @@ function OrderHistory() {
                 </div>
             )}
 
-            {/* Order List */}
             {!loading && !error && orders.length > 0 && (
                 <section className="order-history-list">
 
@@ -138,7 +128,6 @@ function OrderHistory() {
                             aria-label={`View order ${order._id.slice(-8)}`}
                         >
 
-                            {/* Order Header */}
                             <div className="order-history-card-header">
                                 <div>
                                     <span>ORDER ID</span>
@@ -154,7 +143,6 @@ function OrderHistory() {
                                 </div>
                             </div>
 
-                            {/* Medicines */}
                             <div className="order-history-items">
                                 {order.items.map((item, index) => (
                                     <div
@@ -185,7 +173,6 @@ function OrderHistory() {
                                 ))}
                             </div>
 
-                            {/* Order Status */}
                             <div className="order-history-status-grid">
 
                                 <div>
@@ -214,7 +201,6 @@ function OrderHistory() {
 
                             </div>
 
-                            {/* Total and View Details */}
                             <div className="order-history-total">
                                 <div>
                                     <span>Total Amount</span>

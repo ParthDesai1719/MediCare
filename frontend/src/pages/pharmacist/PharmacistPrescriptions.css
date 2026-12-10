@@ -1,11 +1,9 @@
 
-/* Main Container */
 .pharmacist-prescriptions {
     width: 100%;
     color: #173c32;
 }
 
-/* Page Heading */
 .prescriptions-heading {
     display: flex;
     justify-content: space-between;
@@ -26,7 +24,6 @@
     margin: 0;
 }
 
-/* Refresh Button */
 .prescriptions-refresh-btn {
     background: #064e3b;
     color: white;
@@ -47,7 +44,6 @@
     cursor: not-allowed;
 }
 
-/* Summary Card */
 .prescriptions-summary {
     display: flex;
     align-items: center;
@@ -78,13 +74,11 @@
     font-size: 26px;
 }
 
-/* Prescription List */
 .prescriptions-list {
     display: grid;
     gap: 18px;
 }
 
-/* Prescription Card */
 .prescription-card {
     background: #ffffff;
     border: 1px solid #dce9e3;
@@ -93,7 +87,6 @@
     box-shadow: 0 3px 12px rgba(6, 78, 59, 0.04);
 }
 
-/* Card Header */
 .prescription-card-header {
     display: flex;
     justify-content: space-between;
@@ -129,7 +122,6 @@
     font-size: 12px;
 }
 
-/* Customer Details */
 .prescription-customer {
     display: flex;
     flex-direction: column;
@@ -147,7 +139,6 @@
     color: #91a29a;
 }
 
-/* Order Details */
 .prescription-details {
     display: flex;
     align-items: center;
@@ -175,7 +166,6 @@
     text-transform: capitalize;
 }
 
-/* Action Buttons */
 .prescription-actions {
     display: flex;
     flex-wrap: wrap;
@@ -200,7 +190,6 @@
     cursor: not-allowed;
 }
 
-/* View Button */
 .prescription-view-btn {
     background: #e0f2fe;
     color: #0369a1;
@@ -210,7 +199,6 @@
     background: #bae6fd;
 }
 
-/* Approve Button */
 .prescription-approve-btn {
     background: #064e3b;
     color: #ffffff;
@@ -220,7 +208,6 @@
     background: #0f766e;
 }
 
-/* Reject Button */
 .prescription-reject-btn {
     background: #fee2e2;
     color: #b91c1c;
@@ -230,7 +217,6 @@
     background: #fecaca;
 }
 
-/* Rejection Panel */
 .prescription-reject-panel {
     background: #fffafa;
     border: 1px solid #fecaca;
@@ -271,7 +257,6 @@
     margin-top: 12px;
 }
 
-/* Cancel Button */
 .prescription-cancel-btn {
     background: #f1f5f3;
     color: #36584c;
@@ -281,7 +266,6 @@
     background: #e2e8e4;
 }
 
-/* Empty State */
 .prescriptions-empty {
     background: #ffffff;
     border: 1px solid #dce9e3;
@@ -308,7 +292,6 @@
     margin: 0;
 }
 
-/* Loading */
 .prescriptions-message {
     padding: 35px;
     text-align: center;
@@ -316,7 +299,6 @@
     font-size: 14px;
 }
 
-/* Error */
 .prescriptions-error {
     display: flex;
     justify-content: space-between;
@@ -338,7 +320,6 @@
     cursor: pointer;
 }
 
-/* Responsive Design */
 @media (max-width: 700px) {
     .prescriptions-heading {
         align-items: flex-start;
