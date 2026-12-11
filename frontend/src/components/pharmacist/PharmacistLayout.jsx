@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Outlet } from "react-router-dom";
-import { Bell, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 
 import PharmacistSidebar from "./PharmacistSidebar";
 import "../../styles/pharmacist/PharmacistLayout.css";
@@ -27,14 +27,6 @@ function PharmacistLayout() {
                     </div>
 
                     <div className="pharmacist-topbar-actions">
-                        <button
-                            type="button"
-                            className="pharmacist-notification-btn"
-                            aria-label="Notifications"
-                        >
-                            <Bell size={20} />
-                        </button>
-
                         <div className="pharmacist-user">
                             <div className="pharmacist-user-avatar">
                                 <UserRound size={19} />

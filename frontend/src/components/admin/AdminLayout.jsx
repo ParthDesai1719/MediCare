@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Outlet } from "react-router-dom";
-import { Bell, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 
 import AdminSidebar from "./AdminSidebar";
 import "../../styles/admin/AdminLayout.css";
@@ -27,14 +27,6 @@ function AdminLayout() {
                     </div>
 
                     <div className="admin-topbar-actions">
-                        <button
-                            type="button"
-                            className="admin-notification-btn"
-                            aria-label="Notifications"
-                        >
-                            <Bell size={20} />
-                        </button>
-
                         <div className="admin-user">
                             <div className="admin-user-avatar">
                                 <UserRound size={19} />
